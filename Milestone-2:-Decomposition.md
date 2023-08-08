@@ -7,24 +7,10 @@ Results are in qualification, semi-final, and final columns. In some competition
 
 Results in the data set are given in the format T_z_. T corresponds to top, which means the climber reached the top hold and finished the problem. z corresponds to zone, which means the climber reached the zone hold and partially finished the problem. The numbers before each correspond to how many tops or zones were reached, and numbers after signify how many attempts were taken. All of these values will be decomposed into separate attributes.
 
-Here is our initial decomposition:
+After looking through the given attributes, here is our initial decomposition as an entity-relationship diagram:
 
-Comp name
-City
-Country
-Start date
-End date
+![image](https://github.com/bbarrs/db_boulder_results/assets/113398948/5b25b546-b4ce-4e15-a1dc-a028c9750bdc)
 
-First name
-Last name
-Origin
-
-Start number
-Rank in competition
-Successful tops
-Successful zones
-Top attempts
-Zone attempts
 
 
 Entities: competition, climber, results
