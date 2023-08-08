@@ -1,4 +1,4 @@
-# Decomposition
+# Task 1: Entity-Relationship Diagram
 The original dataset includes the following columns: Competition Title, Competition Date, First name, Last name, Nation, Start Number, Rank, Qualification, Qualification 1, Qualification 2. Semifinal, Final, Category.
 
 Since this data set only pertains to bouldering competitions, the "category" column is irrelevant. 
@@ -9,8 +9,7 @@ Results in the data set are given in the format T_z_. T corresponds to top, whic
 
 After looking through the given attributes, here is our initial decomposition as an entity-relationship diagram:
 
-![image](https://github.com/bbarrs/db_boulder_results/assets/113398948/5b25b546-b4ce-4e15-a1dc-a028c9750bdc)
+![image](https://github.com/bbarrs/db_boulder_results/assets/113398948/5b25b546-b4ce-4e15-a1dc-a028c9750bdc =100x20)
 
-
-
-Entities: competition, climber, results
+# Task 2: Database Build Plan
+x
