@@ -7,6 +7,8 @@ Results are in qualification, semi-final, and final columns. In some competition
 
 Results in the data set are given in the format T_z_. T corresponds to top, which means the climber reached the top hold and finished the problem. z corresponds to zone, which means the climber reached the zone hold and partially finished the problem. The numbers before each correspond to how many tops or zones were reached, and numbers after signify how many attempts were taken. All of these values will be decomposed into separate attributes.
 
+Here is our initial decomposition:
+
 Comp name
 City
 Country
