@@ -35,7 +35,7 @@ The .mwb file for the ERD can be found [here](https://github.com/bbarrs/db_bould
 1. In Excel, add different columns that individually correspond to tops, zones, top_attempts, and zone_attempts for all rounds (qualification, semi-final, and final)
     1. An example column name could be “zone_final” or “top_attempts_qual”
 1. Using Python, we would devise a regex pattern that is able to accurately capture the number of top reaches, zone reaches, top attempts, and zone attempts
-    1. Initially, something like “(\d{1,2})T(\d{1,2})z((?=\d+))(\d+)” might work, where each capturing group matches these four variables
+    1. Initially, something like ```(\d{1,2})T(\d{1,2})z((?=\d+))(\d+)``` might work, where each capturing group matches these four variables
 1. Import Pandas to read and write in the CSV
 1. Record by record, match the four variables and write their values to the cells corresponding to their suitable column
 1. Further clean the data by removing spaces and nonprinting characters from the text via a combination of TRIM, CLEAN, and SUBSTITUTE functions in Excel
