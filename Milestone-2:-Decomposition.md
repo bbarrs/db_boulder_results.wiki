@@ -12,4 +12,4 @@ After looking through the given attributes, here is our initial decomposition as
 <img src="https://github.com/bbarrs/db_boulder_results/assets/113398948/5b25b546-b4ce-4e15-a1dc-a028c9750bdc" width="400"/>
 
 # Task 2: Database Build Plan
-x
+
