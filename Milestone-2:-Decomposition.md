@@ -17,7 +17,7 @@ The .mwb file for the ERD can be found [here](https://github.com/bbarrs/db_bould
 #### Creation of tables
 1. Identify entities and attributes
 1. By creating our entity-relationship diagram within MySQL Workbench, we are able to translate our model tables into tables for the database
- 1. This included defining tables, identifying primary keys, and creating relationships between tables with foreign keys
+    1. This included defining tables, identifying primary keys, and creating relationships between tables with foreign keys
 
 #### Pre-import manipulation & transformation
 Delete “Category” column in Excel
