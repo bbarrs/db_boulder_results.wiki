@@ -9,9 +9,7 @@ Results in the data set are given in the format T_z_. T corresponds to top, whic
 
 After looking through the given attributes, here is our initial decomposition as an entity-relationship diagram:
 
-![image](https://github.com/bbarrs/db_boulder_results/assets/113398948/5b25b546-b4ce-4e15-a1dc-a028c9750bdc =100x20)
-
-<img src="https://github.com/bbarrs/db_boulder_results/assets/113398948/5b25b546-b4ce-4e15-a1dc-a028c9750bdc" width="200"/>
+<img src="https://github.com/bbarrs/db_boulder_results/assets/113398948/5b25b546-b4ce-4e15-a1dc-a028c9750bdc" width="400"/>
 
 # Task 2: Database Build Plan
 x
