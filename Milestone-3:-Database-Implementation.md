@@ -47,6 +47,25 @@ clean up spaces and nonprinting characters here.
 
 daniel talk about java prog and separating csv columns here.
 
+### Java Decomposition: Competition Results
+We created a Java program to decompose the competition results. To do this, the results columns (Qualification,Qualification 1, Qualification 2, Semifinal, Final) were copied into a new spreadsheet. Data from the three qualification columns was combined into one column using the CONCAT function in Excel. This spreadsheet can be found here. The Java program read this CSV and wrote another CSV with columns Qtops, Qzones, Qt_atts, Qz_atts, Stops, Szones, St_atts, Sz_atts, Ftops, Fzones, Ft_atts, Fz_atts that can be found here.
+
+As explained in Milestone 2, the Kaggle Dataset formats competition results as "_T_z__". The number before T corresponds to successful tops, the number between T and z corresponds to successful zones, and the numbers following z correspond to top attempts and zone attempts. For example, _"2T4z58"_ corresponds to 2 tops, 4 zones, 5 top attempts, and 8 zone attempts. This would be simple enough to decompose, except the lack of delineation between top attempts and zone attempts required a more thorough and involved decomposition.
+
+To understand the issue, look at the following results: _"2T4z58"_, _"4T8z814"_, _"6T8z109"_, _"3T6z1210"_. As shown, the attempts substring (digits after 'z') can range from 2-4 digits.
+
+If it's 2 digits, the first digit represents top attempts, and the second digit represents zone attempts.
+* _"2T4z58"_ has 5 top attempts and 8 zone attempts
+
+If it's 4 digits, the first two digits represent top attempts, and the second two digits represent zone attempts.
+* _"3T6z1210"_ has 12 top attempts and 10 zone attempts
+
+If it's 3 digits, more logic is involved, as the string can be split two ways.
+* _"4T8z814"_ has 8 top attempts and 14 zone attempts (Decomposition 1-2)
+* _"6T8z109"_ has 10 top attempts and 9 zone attempts (Decomposition 2-1)
+
+To handle 3 digits, the Java program checks if taking the first digit as top attempts and second two as zone attempts (Decomposition 1-2) makes sense since there must be more or equal attempts to completions. If not, it takes the first two digits as top attempts and the third as zone attempts. 
+
 
 # Task 2: Data Importation
 
