@@ -41,7 +41,11 @@ same steps for first name.
 
 -----
 
-clean up spaces and nonprinting characters here.
+We wanted to further clean the data by removing spaces and nonprinting characters from the text. This was done through a combination of Excel's TRIM and CLEAN functions. We followed a very similar process to that required for making the first and last name proper case.
+
+First, we inserted a new column. This column would temporarily hold the trimmed and cleaned data of each column. We then clicked on the cell in the temporary column that corresponded to the first instance of data. In the formula bar, we typed "=TRIM(CLEAN(", and then highlighted the  column we wanted to trim and clean with CTRL+Shift+Down_Arrow. We then closed the parentheses and clicked the green checkmark to enact the changes. Then we copied the cleaned and trimmed data from the new column, and pasted the values in the original column. This process was followed for every column. Here's an example:
+![image](https://github.com/bbarrs/db_boulder_results/assets/64297233/460fc331-c21a-4073-82fa-2e22871082e9)
+
 
 ----
 
