@@ -39,8 +39,13 @@ click green checkmark to enact formula, now have proper cased last names. copy a
 
 same steps for first name.
 
+-----
 
+clean up spaces and nonprinting characters here.
 
+----
+
+daniel talk about java prog and separating csv columns here.
 
 
 # Task 2: Data Importation
