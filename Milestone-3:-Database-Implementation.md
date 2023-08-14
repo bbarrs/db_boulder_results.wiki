@@ -26,9 +26,8 @@ delete
 <img width="198" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/0d7bc790-0c81-4e18-afda-52078428d038">
 
 PROPER CASING FIRST AND LAST NAME:
-<img width="544" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/fbe78e29-1db3-4570-ab95-290eba807f52">
-right click on last name column, and click "insert" -- this adds new column to left of "last name" column
-In first cell in new column, write "LAST" as this will effectively be your new 
+<img width="314" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/81e61801-5b07-4d27-bd0e-6e2a63512bd0">
+<img width="314" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/5e0add1b-b99d-4020-8ae3-f4f8a9746362">
 
 
 # Task 2: Data Importation
