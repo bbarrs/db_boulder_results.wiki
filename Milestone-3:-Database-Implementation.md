@@ -23,37 +23,36 @@ As you can see, there are no accents. The same process applies to the "FIRST" co
 Since our data set only pertains to bouldering competitions, the "Category" column is irrelevant. As such, we decided to eliminate this column before importing.
 
 First, we opened our .csv in Excel and highlighted the entire "Category" column by clicking on the first cell and then entering CTRL+Shift+Down Arrow.   
+
 <img width="69" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/f726af03-bce7-4841-8eb2-59a218f64a23"> 
 
-We then simply deleted this column with the Delete button.   
+We then simply deleted this column with the Delete button.  
+ 
 <img width="198" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/0d7bc790-0c81-4e18-afda-52078428d038">    
  
 
 ### Converting the First and Last Name to Proper Case
 While skimming through the data, we noticed that many of the climbers' names were written in uppercase, lowercase, or a combination of both. For data consistency, readability, and standardization, we decided to convert the names of all climbers into proper case.
 
-First, we right-clicked on the column that we wanted to convert into proper case and clicked the "insert" button to make a new temporary column.  
+First, we decided to convert last names to proper case. We right-clicked on the column that we wanted to convert into proper case and clicked the "insert" button to make a new temporary column.  
 <img width="314" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/5e0add1b-b99d-4020-8ae3-f4f8a9746362">. 
 
 In the first row of competition entries (ignoring the first as they are just headers), we clicked on the cell in the temporary column. We then went to Formulas > Text > PROPER Formula:   
 <img width="279" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/e2d240d2-613e-42e0-b77d-47a7863514b4">. 
 
-now in column with actual last names, highlight all of them with ctrl+shift+down -- should have something like this:  
+Now, in the column corresponding to the climbers' last names, we highlighted the entire column with CTRL+Shift+Down Arrow, giving us the following formula:  
+
 <img width="172" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/b34dcfcf-aaa6-4052-bb23-fad93ee4017e">. 
 
-click green checkmark to enact formula, now have proper cased last names. copy all of them with ctrl shift down, paste in actual column. delete temporary column.
+We then clicked the green checkmark to enact the formula, successfully converting all last names to proper case in the temporary column. We then copied these values with CTRL+Shift+Down Arrow and CTRL+C, and subsequently pasted them into the original "LAST" column. We then deleted the temporary column.
 
-same steps for first name.
+The same exact steps were followed for the "FIRST" column, thus allowing us to convert both the first and last name to proper case.
 
------
+### Removing spaces and non-printing characters
+We wanted to further clean the data by removing spaces and non-printing characters from the text. This was done through a combination of Excel's TRIM and CLEAN functions. We followed a very similar process to that required for converting the first and last name to proper case.
 
-We wanted to further clean the data by removing spaces and nonprinting characters from the text. This was done through a combination of Excel's TRIM and CLEAN functions. We followed a very similar process to that required for making the first and last name proper case.
-
-First, we inserted a new column. This column would temporarily hold the trimmed and cleaned data of each column. We then clicked on the cell in the temporary column that corresponded to the first instance of data. In the formula bar, we typed "=TRIM(CLEAN(", and then highlighted the  column we wanted to trim and clean with CTRL+Shift+Down_Arrow. We then closed the parentheses and clicked the green checkmark to enact the changes. Then we copied the cleaned and trimmed data from the new column, and pasted the values in the original column. This process was followed for every column. Here's an example:
+First, we inserted a new column. This column would temporarily hold the trimmed and cleaned data of each column. We then clicked on the cell in the temporary column that corresponded to the first instance of data. In the formula bar, we typed "=TRIM(CLEAN(", and then highlighted the  column we wanted to trim and clean with CTRL+Shift+Down Arrow. We then closed the parentheses and clicked the green checkmark to enact the changes. We then copied the cleaned and trimmed data from the new column and pasted the values in the original column. This process was followed for every column. Here's an example:
 ![image](https://github.com/bbarrs/db_boulder_results/assets/64297233/460fc331-c21a-4073-82fa-2e22871082e9). 
-
-
-----
 
 ### Java Decomposition: Competition Results
 We created a Java program to decompose the competition results. To do this, the results columns (Qualification,Qualification 1, Qualification 2, Semifinal, Final) were copied into a new spreadsheet. Data from the three qualification columns was combined into one column using the CONCAT function in Excel. This spreadsheet can be found here. The Java program read this CSV and wrote another CSV with columns Qtops, Qzones, Qt_atts, Qz_atts, Stops, Szones, St_atts, Sz_atts, Ftops, Fzones, Ft_atts, Fz_atts that can be found here.
