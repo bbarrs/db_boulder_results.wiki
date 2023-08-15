@@ -1,10 +1,12 @@
 # Task 1: Database Creation
-#### pre-import manipulation and transformation
 
-removing diacritics
-in first and last name, many accented characters that pose an issue do to encoding in excel and mySQL (??). we decided to clean our data by removing these accents.
+# Task 2: Data Importation
+Prior to the importation of our data, there were a number of changes that we made to best prepare and clean up our data.
 
-first, we opened our .csv (we are using macs, so we opened our csv in Numbers). we then highlighted the column corresponding to "last name" with the accented characters with ctrl+shift+down:  
+### Removing Diacritics
+First, we decided that we wanted to remove diacritics in our normalization process for the sake of simplistic information retrieval and compatibility across different applications such as Microsoft Excel and MySQL Workbench. For example, the first and last names of many climbers contain accented characters that could potentially pose an issue if different encoding systems are dealt with.
+
+To remove diacritics, we first opened our .csv -- since we are using MacOS, our .csv opened in Numbers. We then highlighted the column "LAST", corresponding to the last name of each climber, by clicking with ctrl+shift+down:  
 <img width="151" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/397f22ad-ae98-4e60-b275-c03a2f45fda2"> 
 
 copied this, and then pasted into 
@@ -70,8 +72,5 @@ If it's 3 digits, more logic is involved, as the string can be split two ways.
 * _"6T8z109"_ has 10 top attempts and 9 zone attempts (Decomposition 2-1)
 
 To handle 3 digits, the Java program checks if taking the first digit as top attempts and second two as zone attempts (Decomposition 1-2) makes sense since there must be more or equal attempts to completions. If not, it takes the first two digits as top attempts and the third as zone attempts. 
-
-
-# Task 2: Data Importation
 
 # Task 3: Execution of Example SQL Query
