@@ -96,3 +96,6 @@ Found that each unique competition entry in master table was actually duplicated
 Found null values for StartNr for one competition -- rendered this competition as invalid as we didn't have desired data, so we had to delete all null StartNr (which ended up just being this one competition).
 
 # Task 3: Execution of Example SQL Query
+When we first identified this dataset, we developed a number of initial questions that we could use our database to answer. Of these questions, we found "" to be particularly interesting. How might...? Alternatively, ...? As such, we aimed to demonstrate successful database implementation by executing a SQL query that answered [question]. 
+
+x
