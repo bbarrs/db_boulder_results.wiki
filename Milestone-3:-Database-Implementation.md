@@ -22,14 +22,16 @@ As you can see, there are no accents. The same process applies to the "FIRST" co
 ### Deleting the "Category" Column
 Since our data set only pertains to bouldering competitions, the "Category" column is irrelevant. As such, we decided to eliminate this column before importing.
 
-First, we opened our .csv in Excel and highlighted the entire "Category" column by clicking on the first cell and then entering CTRL+Shift+Down Arrow. 
+First, we opened our .csv in Excel and highlighted the entire "Category" column by clicking on the first cell and then entering CTRL+Shift+Down Arrow.   
+
 <img width="69" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/f726af03-bce7-4841-8eb2-59a218f64a23"> 
 
-We then simply deleted this column with the Delete button. 
+We then simply deleted this column with the Delete button.   
+
 <img width="198" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/0d7bc790-0c81-4e18-afda-52078428d038">    
  
 
-PROPER CASING FIRST AND LAST NAME:  
+### Converting the First and Last Name to Proper Case
 <img width="314" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/5e0add1b-b99d-4020-8ae3-f4f8a9746362">. 
 right click on column you want to proper case, click insert to make new temporary column
 first row of climbers (basically second cell down because of headers), click on cell in temporary column corresponding
