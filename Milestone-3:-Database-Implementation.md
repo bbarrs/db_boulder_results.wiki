@@ -6,27 +6,26 @@ Prior to the importation of our data, there were a number of changes that we mad
 ### Removing Diacritics
 First, we decided that we wanted to remove diacritics in our normalization process for the sake of simplistic information retrieval and compatibility across different applications such as Microsoft Excel and MySQL Workbench. For example, the first and last names of many climbers contain accented characters that could potentially pose an issue if different encoding systems are dealt with.
 
-To remove diacritics, we first opened our .csv -- since we are using MacOS, our .csv opened in Numbers. We then highlighted the column "LAST", corresponding to the last name of each climber, by clicking with ctrl+shift+down:  
+To remove diacritics, we first opened our .csv -- since we are using MacOS, our .csv opened in Numbers. We then highlighted the column "LAST", corresponding to the last name of each climber, by clicking on the first last name and then entering CTRL+Shift+Down Arrow:  
 <img width="151" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/397f22ad-ae98-4e60-b275-c03a2f45fda2"> 
 
-copied this, and then pasted into 
-https://codebeautify.org/remove-accents
-click "remove accents", copy new text to clipboard, and then paste in csv in Numbers application (or corresponding Windows/Linux application).  
-<img width="703" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/98ab1bd5-8b27-40d9-a683-fd29fed793fb">   
+We then copied these values with CTRL+C and pasted them into a [website that removes diacritics](https://codebeautify.org/remove-accents).  
+<img width="703" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/98ab1bd5-8b27-40d9-a683-fd29fed793fb"> 
 
+From here, we clicked the "Remove Accents" button and copy the new text to our clipboard. We then pasted this data into the still-highlighted row in our .csv.  
+  
 <img width="147" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/3b5d13b8-790f-470d-b270-7ec1506e70a2">    
-No accents!
 
-The exact same process applies to "first name" column.
-save your changes.
+As you can see, there are no accents. The same process applies to the "FIRST" column, corresponding to the first name of each climber. 
 
-DELETING "category" COLUMN:
 
-now, open excel.
-click cell titled "category" -- at top of column, so doing ctrl+shift+down arrow highlights all cells beneath it in that column (and "category" cell)
-delete. 
-<img width="69" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/f726af03-bce7-4841-8eb2-59a218f64a23">   
- 
+### Deleting the "Category" Column
+Since our data set only pertains to bouldering competitions, the "Category" column is irrelevant. As such, we decided to eliminate this column before importing.
+
+First, we opened our .csv in Excel and highlighted the entire "Category" column by clicking on the first cell and then entering CTRL+Shift+Down Arrow. 
+<img width="69" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/f726af03-bce7-4841-8eb2-59a218f64a23"> 
+
+We then simply deleted this column with the Delete button. 
 <img width="198" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/0d7bc790-0c81-4e18-afda-52078428d038">    
  
 
