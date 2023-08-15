@@ -1,6 +1,9 @@
 # Task 1: Database Creation
+here we link the SQL script (with proper documentation) and probably just run through and explain its functionality. SQL Script should also be uploaded to actual repo. Also, screenshots of implemented schema.
+
 
 # Task 2: Data Importation
+## Pre-Importation Manipulation & Transformation
 Prior to the importation of our data, there were a number of changes that we made to best prepare and clean up our data.
 
 ### Removing Diacritics
@@ -72,5 +75,24 @@ If it's 3 digits, more logic is involved, as the string can be split two ways.
 * _"6T8z109"_ has 10 top attempts and 9 zone attempts (Decomposition 2-1)
 
 To handle 3 digits, the Java program checks if taking the first digit as top attempts and second two as zone attempts (Decomposition 1-2) makes sense since there must be more or equal attempts to completions. If not, it takes the first two digits as top attempts and the third as zone attempts. 
+
+## Import Method & Processes
+### Table Data Import Wizard
+what specific settings? rename table? unique "Configure Import Settings"? etc etc.  
+<img width="775" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/0d7b8768-2e7c-472f-b2ab-c3d91913ea87">
+
+### Next
+Then, above SQL script (right?)?? Should probably still explain in detail the parts of script that pertain to this (with screenshots)
+
+## Post-Import Manipulation & Transformation
+Is this already included in SQL script? Still, explain and screenshots
+
+## Addressing Possible Issues
+"What, if any, data changes did you have to make to address any issues?"  
+Had to go through and manually change first names of two different climbers because online diacritic remover did not have capabilities to remove the weird characters in their names -- • and °, respectively. 
+
+Found that each unique competition entry in master table was actually duplicated -- when populating individual tables, made sure to select distinct.
+
+Found null values for StartNr for one competition -- rendered this competition as invalid as we didn't have desired data, so we had to delete all null StartNr (which ended up just being this one competition).
 
 # Task 3: Execution of Example SQL Query
