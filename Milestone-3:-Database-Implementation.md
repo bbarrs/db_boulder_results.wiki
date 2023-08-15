@@ -49,8 +49,6 @@ First, we inserted a new column. This column would temporarily hold the trimmed 
 
 ----
 
-daniel talk about java prog and separating csv columns here.
-
 ### Java Decomposition: Competition Results
 We created a Java program to decompose the competition results. To do this, the results columns (Qualification,Qualification 1, Qualification 2, Semifinal, Final) were copied into a new spreadsheet. Data from the three qualification columns was combined into one column using the CONCAT function in Excel. This spreadsheet can be found here. The Java program read this CSV and wrote another CSV with columns Qtops, Qzones, Qt_atts, Qz_atts, Stops, Szones, St_atts, Sz_atts, Ftops, Fzones, Ft_atts, Fz_atts that can be found here.
 
