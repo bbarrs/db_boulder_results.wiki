@@ -23,19 +23,19 @@ As you can see, there are no accents. The same process applies to the "FIRST" co
 Since our data set only pertains to bouldering competitions, the "Category" column is irrelevant. As such, we decided to eliminate this column before importing.
 
 First, we opened our .csv in Excel and highlighted the entire "Category" column by clicking on the first cell and then entering CTRL+Shift+Down Arrow.   
-
 <img width="69" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/f726af03-bce7-4841-8eb2-59a218f64a23"> 
 
 We then simply deleted this column with the Delete button.   
-
 <img width="198" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/0d7bc790-0c81-4e18-afda-52078428d038">    
  
 
 ### Converting the First and Last Name to Proper Case
+While skimming through the data, we noticed that many of the climbers' names were written in uppercase, lowercase, or a combination of both. For data consistency, readability, and standardization, we decided to convert the names of all climbers into proper case.
+
+First, we right-clicked on the column that we wanted to convert into proper case and clicked the "insert" button to make a new temporary column.  
 <img width="314" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/5e0add1b-b99d-4020-8ae3-f4f8a9746362">. 
-right click on column you want to proper case, click insert to make new temporary column
-first row of climbers (basically second cell down because of headers), click on cell in temporary column corresponding
-then click formulas > text > PROPER formula  
+
+In the first row of competition entries (ignoring the first as they are just headers), we clicked on the cell in the temporary column. We then went to Formulas > Text > PROPER Formula:   
 <img width="279" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/e2d240d2-613e-42e0-b77d-47a7863514b4">. 
 
 now in column with actual last names, highlight all of them with ctrl+shift+down -- should have something like this:  
