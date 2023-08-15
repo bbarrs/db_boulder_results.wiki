@@ -98,4 +98,10 @@ Found null values for StartNr for one competition -- rendered this competition a
 # Task 3: Execution of Example SQL Query
 When we first identified this dataset, we developed a number of initial questions that we could use our database to answer. Of these questions, we found "" to be particularly interesting. How might...? Alternatively, ...? As such, we aimed to demonstrate successful database implementation by executing a SQL query that answered [question]. 
 
-x
+## Query
+
+## Results
+
+# MySQL Returned Results
+
+# Description of Findings
