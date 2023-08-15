@@ -6,7 +6,7 @@ here we link the SQL script (with proper documentation) and probably just run th
 ## Pre-Importation Manipulation & Transformation
 Prior to the importation of our data, there were a number of changes that we made to best prepare and clean up our data.
 
-#### Removing Diacritics
+### Removing Diacritics
 First, we decided that we wanted to remove diacritics in our normalization process for the sake of simplistic information retrieval and compatibility across different applications such as Microsoft Excel and MySQL Workbench. For example, the first and last names of many climbers contain accented characters that could potentially pose an issue if different encoding systems are dealt with.
 
 To remove diacritics, we first opened our .csv -- since we are using MacOS, our .csv opened in Numbers. We then highlighted the column "LAST", corresponding to the last name of each climber, by clicking on the first last name and then entering CTRL+Shift+Down Arrow:  
@@ -22,7 +22,7 @@ From here, we clicked the "Remove Accents" button and copy the new text to our c
 As you can see, there are no accents. The same process applies to the "FIRST" column, corresponding to the first name of each climber. 
 
 
-#### Deleting the "Category" Column
+### Deleting the "Category" Column
 Since our data set only pertains to bouldering competitions, the "Category" column is irrelevant. As such, we decided to eliminate this column before importing.
 
 First, we opened our .csv in Excel and highlighted the entire "Category" column by clicking on the first cell and then entering CTRL+Shift+Down Arrow.   
@@ -34,7 +34,7 @@ We then simply deleted this column with the Delete button.
 <img width="198" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/0d7bc790-0c81-4e18-afda-52078428d038">    
  
 
-#### Converting the First and Last Name to Proper Case
+### Converting the First and Last Name to Proper Case
 While skimming through the data, we noticed that many of the climbers' names were written in uppercase, lowercase, or a combination of both. For data consistency, readability, and standardization, we decided to convert the names of all climbers into proper case.
 
 First, we decided to convert last names to proper case. We right-clicked on the column that we wanted to convert into proper case and clicked the "insert" button to make a new temporary column.  
@@ -51,13 +51,13 @@ We then clicked the green checkmark to enact the formula, successfully convertin
 
 The same exact steps were followed for the "FIRST" column, thus allowing us to convert both the first and last name to proper case.
 
-#### Removing spaces and non-printing characters
+### Removing spaces and non-printing characters
 We wanted to further clean the data by removing spaces and non-printing characters from the text. This was done through a combination of Excel's TRIM and CLEAN functions. We followed a very similar process to that required for converting the first and last name to proper case.
 
 First, we inserted a new column. This column would temporarily hold the trimmed and cleaned data of each column. We then clicked on the cell in the temporary column that corresponded to the first instance of data. In the formula bar, we typed "=TRIM(CLEAN(", and then highlighted the  column we wanted to trim and clean with CTRL+Shift+Down Arrow. We then closed the parentheses and clicked the green checkmark to enact the changes. We then copied the cleaned and trimmed data from the new column and pasted the values in the original column. This process was followed for every column. Here's an example:  
 ![image](https://github.com/bbarrs/db_boulder_results/assets/64297233/460fc331-c21a-4073-82fa-2e22871082e9)
 
-#### Java Decomposition: Competition Results
+### Java Decomposition: Competition Results
 We created a Java program to decompose the competition results. To do this, the results columns (Qualification,Qualification 1, Qualification 2, Semifinal, Final) were copied into a new spreadsheet. Data from the three qualification columns was combined into one column using the CONCAT function in Excel. This spreadsheet can be found here. The Java program read this CSV and wrote another CSV with columns Qtops, Qzones, Qt_atts, Qz_atts, Stops, Szones, St_atts, Sz_atts, Ftops, Fzones, Ft_atts, Fz_atts that can be found here.
 
 As explained in Milestone 2, the Kaggle Dataset formats competition results as "_T_z__". The number before T corresponds to successful tops, the number between T and z corresponds to successful zones, and the numbers following z correspond to top attempts and zone attempts. For example, _"2T4z58"_ corresponds to 2 tops, 4 zones, 5 top attempts, and 8 zone attempts. This would be simple enough to decompose, except the lack of delineation between top attempts and zone attempts required a more thorough and involved decomposition.
@@ -77,11 +77,11 @@ If it's 3 digits, more logic is involved, as the string can be split two ways.
 To handle 3 digits, the Java program checks if taking the first digit as top attempts and second two as zone attempts (Decomposition 1-2) makes sense since there must be more or equal attempts to completions. If not, it takes the first two digits as top attempts and the third as zone attempts. 
 
 ## Import Method & Processes
-#### Table Data Import Wizard
+### Table Data Import Wizard
 what specific settings? rename table? unique "Configure Import Settings"? etc etc.  
 <img width="775" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/0d7b8768-2e7c-472f-b2ab-c3d91913ea87">
 
-#### Next
+### Next
 Then, above SQL script (right?)?? Should probably still explain in detail the parts of script that pertain to this (with screenshots)
 
 ## Post-Import Manipulation & Transformation
@@ -102,6 +102,6 @@ When we first identified this dataset, we developed a number of initial question
 
 ## Results
 
-#### MySQL Returned Results
+### MySQL Returned Results
 
-#### Description of Findings
+### Description of Findings
