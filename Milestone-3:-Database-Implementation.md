@@ -103,7 +103,7 @@ Before running our SQL script (see above), we created a database called `boulder
 <img width="350" alt="cs61 table data import results_csv" src="https://github.com/bbarrs/db_boulder_results/assets/113398948/162df574-d5fb-4a0e-8b2d-2f47addb6ee7"> <img width="350" alt="cs 61 table data import field types" src="https://github.com/bbarrs/db_boulder_results/assets/113398948/3b472fee-ae50-4aa3-8a0e-e4ba3d9b336e"> <img width="350" alt="cs 61 table data import completed" src="https://github.com/bbarrs/db_boulder_results/assets/113398948/2f444071-09ab-4baf-80b6-6d9a32affd23">
 
 ## Addressing Possible Issues
-"What, if any, data changes did you have to make to address any issues?" During our process of cleaning up the data set and importation of the data, there were a number of data changes that we had to make to address certain issues.
+During our process of cleaning up the data set and importation of the data, there were a number of data changes that we had to make to address certain issues.
 
 ### Shortcomings of Online Diacritic Remover
 While the website that removes diacritics was largely successful in syntactically deaccenting the first and last names of the climbers, there were occasional characters that were not recognized by the online tool but still posed issues for the data set's compatibility with MySQL Workbench. Namely, the original csv on Kaggle has the names of two different climbers with the characters • and °, respectively:  
@@ -125,7 +125,8 @@ Still, this problem was easily resolved. When populating the tables decomposed f
 For one competition, there were null values for StartNr. This competition was "European Youth Cup (B) - Soure (POR) 2019". The records for this competition can be found on the Kaggle data set:    
 <img width="1056" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/5b8e3226-51b2-4a7a-841e-c197861d88c3">
 
-We decided that this competition should be rendered as invalid as did not include all of the desired data. We would not be able to include this competition in any queries that consider the position in which a climber goes out, so we decided to get rid of this competition by deleting all records with a null StartNr in MySQL Workbench.  
+We decided that this competition should be rendered as invalid as did not include all of the desired data. We would not be able to include this competition in any queries that consider the position in which a climber goes out, so we decided to get rid of this competition by deleting all records with a null StartNr in MySQL Workbench.   
+ 
 <img width="420" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/04efaa6c-2ca9-4fbf-970a-156da4f31b55">
 
 # Task 3: Execution of Example SQL Query
