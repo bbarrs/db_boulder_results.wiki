@@ -1,4 +1,13 @@
 # Task 1: Database Creation
+## Table Data Import Wizard
+Before running the provided SQL script (see below), we created a database called `boulder_results` using `CREATE DATABASE boulder_results; USE boulder_results;`. We then used the Table Data Import Wizard to import our [cleaned data](https://github.com/bbarrs/db_boulder_results/blob/main/csv_versions/boulder_results_preimport_combined.csv) into MySQL Workbench. _Please be aware this was performed on a Windows device, and the Table Data Import Wizard can have different settings with different OS's and versions of MySQL Workbench._ For the script to work, we named our table `results_csv` and **set the StartNr field type to import as "text"** (all other fields can be left as is either text or int). This is important because the database contains some competitions that do not record Start Numbers, and for the sake of simplicity, we decided to remove them from our dataset after import. Upon successful import, the Table Data Import Wizard should read _9741 records imported_, and we are ready to run our import script. 
+
+## Import Script
+All commands in the import script should be run as is in order upon successful data import. The script flow is as follows:
+1. Create all tables (climber, competition, comp_entry, results)
+1. 
+
+
 here we link the SQL script (with proper documentation) and probably just run through and explain its functionality. SQL Script should also be uploaded to actual repo. Also, screenshots of implemented schema.
 
 
