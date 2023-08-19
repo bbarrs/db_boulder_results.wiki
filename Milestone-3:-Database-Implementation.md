@@ -103,12 +103,30 @@ Before running our SQL script (see above), we created a database called `boulder
 <img width="350" alt="cs61 table data import results_csv" src="https://github.com/bbarrs/db_boulder_results/assets/113398948/162df574-d5fb-4a0e-8b2d-2f47addb6ee7"> <img width="350" alt="cs 61 table data import field types" src="https://github.com/bbarrs/db_boulder_results/assets/113398948/3b472fee-ae50-4aa3-8a0e-e4ba3d9b336e"> <img width="350" alt="cs 61 table data import completed" src="https://github.com/bbarrs/db_boulder_results/assets/113398948/2f444071-09ab-4baf-80b6-6d9a32affd23">
 
 ## Addressing Possible Issues
-"What, if any, data changes did you have to make to address any issues?"  
-Had to go through and manually change first names of two different climbers because online diacritic remover did not have capabilities to remove the weird characters in their names -- • and °, respectively. 
+"What, if any, data changes did you have to make to address any issues?" During our process of cleaning up the data set and importation of the data, there were a number of data changes that we had to make to address certain issues.
 
-Found that each unique competition entry in master table was actually duplicated -- when populating individual tables, made sure to select distinct.
+### Shortcomings of Online Diacritic Remover
+While the website that removes diacritics was largely successful in syntactically deaccenting the first and last names of the climbers, there were occasional characters that were not recognized by the online tool but still posed issues for the data set's compatibility with MySQL Workbench. Namely, the original csv on Kaggle has the names of two different climbers with the characters • and °, respectively:  
+<img width="1061" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/042f4d6d-3665-4b15-8dc7-5cd728979379">  
+<img width="1061" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/451c719a-2362-48f3-be07-dc45054b3226">  
 
-Found null values for StartNr for one competition -- rendered this competition as invalid as we didn't have desired data, so we had to delete all null StartNr (which ended up just being this one competition).
+As such, we used Excel's Find and Replace All functionality to manually remove these characters.
+
+
+### Duplicate Competition Entries
+Upon further examination of the data set once imported to MySQL Workbench, we found that each unique competition entry in the master table was actually duplicated. This can be seen in the original Kaggle data set as well:
+<img width="1046" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/8a057f3f-337e-4e5e-a201-6851c6331a7e">  
+For example, the climber Lola Sautier competed in two competitions, yet each competition has two separate records. 
+
+Still, this problem was easily resolved. When populating the tables decomposed from the master table, we simply made sure that each INSERT statement included a DISTINCT clause -- this way, no single record was inputted into the decomposed tables more than once. For example:   
+<img width="661" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/ce79be80-b2b1-4dd8-a8a9-f08c46170bce">  
+
+### Null StartNr Values
+For one competition, there were null values for StartNr. This competition was "European Youth Cup (B) - Soure (POR) 2019". The records for this competition can be found on the Kaggle data set:    
+<img width="1056" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/5b8e3226-51b2-4a7a-841e-c197861d88c3">
+
+We decided that this competition should be rendered as invalid as did not include all of the desired data. We would not be able to include this competition in any queries that consider the position in which a climber goes out, so we decided to get rid of this competition by deleting all records with a null StartNr in MySQL Workbench.  
+<img width="420" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/04efaa6c-2ca9-4fbf-970a-156da4f31b55">
 
 # Task 3: Execution of Example SQL Query
 When we first identified this dataset, we developed a number of initial questions that we could use our database to answer. Of these questions, we found "" to be particularly interesting. How might...? Alternatively, ...? As such, we aimed to demonstrate successful database implementation by executing a SQL query that answered [question]. 
