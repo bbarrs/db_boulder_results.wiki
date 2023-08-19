@@ -130,12 +130,24 @@ We decided that this competition should be rendered as invalid as did not includ
 <img width="420" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/04efaa6c-2ca9-4fbf-970a-156da4f31b55">
 
 # Task 3: Execution of Example SQL Query
-When we first identified this dataset, we developed a number of initial questions that we could use our database to answer. Of these questions, we found "" to be particularly interesting. How might...? Alternatively, ...? As such, we aimed to demonstrate successful database implementation by executing a SQL query that answered [question]. 
+When we first identified this dataset, we developed a number of initial questions that we could use our database to answer. To demonstrate the successful implementation of our database, our initial query finds the "winningest" climbers.
 
 ## Query
+ Since there is no one definition of "winningest", we decided to look at three metrics:
+1. **Number of Wins:** This is the raw number of wins in competition, measuring who has "won" the most times.
+1. **Win Percentage:** This is the raw number of wins divided by the number of competition entries for each climber, measuring who has won most often.
+1. **Average Rank:** This is the average final rank in competitions for each climber, measuring who has done the overall best across all competitions.
+
+Our query calculates these values for each climber and displays them next to their names. To display number of wins and win percentage alongside average rank, we used a left join with a subquery to count how many times climbers were ranked 1 (won the competition).
+
+<img width="515" alt="cs 61 query" src="https://github.com/bbarrs/db_boulder_results/assets/113398948/25555bfe-2982-4f5f-9023-2460c7121a43">
 
 ## Results
+<img width="295" alt="cs 61 query results" src="https://github.com/bbarrs/db_boulder_results/assets/113398948/a2afb4dd-9c5e-4650-be7b-3a8b3b68e116">
 
-### MySQL Returned Results
+By using MySQL Workbench's GUI or ORDER BY statements, one is able to sort the results of the query to examine who has done the best in each metric. These are: 
+* **Number of Wins:** Janja Garnbret (10)
+* **Win Percentage:** 3-way tie between Oriane Bertone, Sohta Amagosa, and Ao Yurikusa (each won the competitions they were in, giving them 100%)
+* **Average Rank:** also a 3-way tie between Oriane Bertone, Sohta Amagosa, and Ao Yurikusa (1).
 
-### Description of Findings
+This demonstrates a flaw in metrics that don't account for small sample sizes. Oriane Bertone, Sohta Amagosa, and Ao Yurikusa competed in 3, 1, and 1 competitions respectively, so their stats can be misleading. Regardless, this query demonstrates the implementation of our database and the start of our data analysis. More to come in Milestone 4!
