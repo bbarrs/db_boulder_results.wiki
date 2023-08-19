@@ -1,14 +1,25 @@
 # Task 1: Database Creation
-## Table Data Import Wizard
-Before running the provided SQL script (see below), we created a database called `boulder_results` using `CREATE DATABASE boulder_results; USE boulder_results;`. We then used the Table Data Import Wizard to import our [cleaned data](https://github.com/bbarrs/db_boulder_results/blob/main/csv_versions/boulder_results_preimport_combined.csv) into MySQL Workbench. _Please be aware this was performed on a Windows device, and the Table Data Import Wizard can have different settings with different OS's and versions of MySQL Workbench._ For the script to work, we named our table `results_csv` and **set the StartNr field type to import as "text"** (all other fields can be left as is either text or int). This is important because the database contains some competitions that do not record Start Numbers, and for the sake of simplicity, we decided to remove them from our dataset after import. Upon successful import, the Table Data Import Wizard should read _9741 records imported_, and we are ready to run our import script. 
-
 ## Import Script
-All commands in the import script should be run as is in order upon successful data import. The script flow is as follows:
+All commands in the import script should be run as is in order upon successful data import. The full script can be found [here](https://github.com/bbarrs/db_boulder_results/blob/main/boulder_results%20creation.sql), and the script flow is as follows:
 1. Create all tables (climber, competition, comp_entry, results)
-1. 
+1. Remove entries without a start number (one competition did not provide start number info)
+1. Populate climber table
+1. Decompose Competition Title into name, city, and country
+    1. Competition Titles were of the form "<name> - <city> (<country>) year"(eg. "European Youth Championships (B) - Brixen (ITA) 2019"). We used SUBSTRING and SUBSTRING_INDEX to parse the different elements from the string and get rid of extraneous hyphens, spaces, and parentheses.
+1. Decompose Competition Date into start date and end date
+    1. Competition Dates were of the form "<start number> - <end number> <month> <year>" (eg. 2 - 9 September), with one competition spanning 2 months and having the form "31 August - 2 September 2018". End dates were easier to parse, as they consisted of the words after the hyphen. Start dates involved finding the first word and last two words using SUBSTRING_INDEX. We checked the hyphen position to determine if it was the special case of a competition spanning two months, and for this we found the first two words and last word (the year) to get the start date.
+1. Populate competition table
+1. Populate comp_entry table
+1. Populate results table (adding qualifications, semifinals, and finals)
+
+**Populated Tables:**
+
+<img width="239" alt="cs 61 climber table" src="https://github.com/bbarrs/db_boulder_results/assets/113398948/0ac53957-398d-4317-8c7e-47a8a59c1e32"> <img width="409" alt="cs 61 competition table" src="https://github.com/bbarrs/db_boulder_results/assets/113398948/5163974f-b00d-4fa7-bae7-48478fee3470"> <img width="254" alt="cs 61 comp_entry table" src="https://github.com/bbarrs/db_boulder_results/assets/113398948/f703ec88-4858-4340-85ad-76329dcfe147"> <img width="265" alt="cs 61 results table" src="https://github.com/bbarrs/db_boulder_results/assets/113398948/205c50b2-717c-4a4f-9454-19f3cf62baf9">
 
 
-here we link the SQL script (with proper documentation) and probably just run through and explain its functionality. SQL Script should also be uploaded to actual repo. Also, screenshots of implemented schema.
+**Reverse-Engineered E-R Diagram:**
+
+<img width="350" alt="cs 61 reverse erd" src="https://github.com/bbarrs/db_boulder_results/assets/113398948/3aabdc93-b2e0-4aca-bda7-9ae9bbffbe91">
 
 
 # Task 2: Data Importation
@@ -87,14 +98,9 @@ To handle 3 digits, the Java program checks if taking the first digit as top att
 
 ## Import Method & Processes
 ### Table Data Import Wizard
-what specific settings? rename table? unique "Configure Import Settings"? etc etc.  
-<img width="775" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/0d7b8768-2e7c-472f-b2ab-c3d91913ea87">
+Before running our SQL script (see above), we created a database called `boulder_results` using `CREATE DATABASE boulder_results; USE boulder_results;`. We then used the Table Data Import Wizard to import our [cleaned data](https://github.com/bbarrs/db_boulder_results/blob/main/csv_versions/boulder_results_preimport_combined.csv) into MySQL Workbench. _Please be aware this was performed on a Windows device, and the Table Data Import Wizard can have different settings with different OS's and versions of MySQL Workbench._ For the script to work, we named our table `results_csv` and **set the StartNr field type to import as "text"** (all other fields can be left as is either text or int). This is important because the database contains some competitions that do not record Start Numbers, and for the sake of simplicity, we decided to remove them from our dataset after import.Upon successful import, the Table Data Import Wizard should read _9741 records imported_, and we are ready to run our import script. 
 
-### Next
-Then, above SQL script (right?)?? Should probably still explain in detail the parts of script that pertain to this (with screenshots)
-
-## Post-Import Manipulation & Transformation
-Is this already included in SQL script? Still, explain and screenshots
+<img width="350" alt="cs61 table data import results_csv" src="https://github.com/bbarrs/db_boulder_results/assets/113398948/162df574-d5fb-4a0e-8b2d-2f47addb6ee7"> <img width="350" alt="cs 61 table data import field types" src="https://github.com/bbarrs/db_boulder_results/assets/113398948/3b472fee-ae50-4aa3-8a0e-e4ba3d9b336e"> <img width="350" alt="cs 61 table data import completed" src="https://github.com/bbarrs/db_boulder_results/assets/113398948/2f444071-09ab-4baf-80b6-6d9a32affd23">
 
 ## Addressing Possible Issues
 "What, if any, data changes did you have to make to address any issues?"  
