@@ -1,0 +1,1 @@
+Database relocation: https://aws.amazon.com/tutorials/move-to-managed/migrate-my-sql-to-amazon-rds/
