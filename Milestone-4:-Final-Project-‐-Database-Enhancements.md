@@ -1,1 +1,10 @@
-Database relocation: https://aws.amazon.com/tutorials/move-to-managed/migrate-my-sql-to-amazon-rds/
+###Database migration to AWS
+https://aws.amazon.com/tutorials/move-to-managed/migrate-my-sql-to-amazon-rds/
+https://stackoverflow.com/questions/15644697/mysqlworkbench-giving-version-error-on-exporting-database
+Exporting: https://www.youtube.com/watch?v=fX4-YiXxTn0
+Importing to AWS: https://www.youtube.com/watch?v=7st8lYP_mJs
+https://stackoverflow.com/questions/65210574/mysql-workbench-wont-connect-to-aws-rds-db-error-unable-to-connect-to-local
+
+Hostname (endpoint): boulder-results.cwytbia1ujp1.us-east-1.rds.amazonaws.com
+Port: 3306
+Username: admin
