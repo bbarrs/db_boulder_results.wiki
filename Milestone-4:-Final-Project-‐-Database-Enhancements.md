@@ -12,3 +12,5 @@ Username: admin
 Elastic ip: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-allocating
 
 Network db: https://stackoverflow.com/questions/41178774/connect-database-error-type-2002-permission-denied
+
+Connect to database directly: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ConnectToInstance.html
