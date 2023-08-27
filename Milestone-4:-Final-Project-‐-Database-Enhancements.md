@@ -14,3 +14,9 @@ Elastic ip: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addre
 Network db: https://stackoverflow.com/questions/41178774/connect-database-error-type-2002-permission-denied
 
 Connect to database directly: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ConnectToInstance.html
+
+
+SQL Queries through php: https://www.w3schools.com/php/func_mysqli_query.asp
+https://www.geeksforgeeks.org/connect-php-to-mysql/
+
+Exploration of fuzzy queries: Levenshtein, Natural Language Processing,https://code-boxx.com/mysql-search-exact-like-fuzzy/#google_vignette
