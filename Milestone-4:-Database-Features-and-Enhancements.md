@@ -14,6 +14,7 @@ This was a multi-step process, and the components of this page are outlined as f
     * Search By Climber
     * Main Results Search
     * Webpage Header
+    * QUERY PAGE: BEN
 * Main Troubleshooting
 * Reflections
 
@@ -63,7 +64,9 @@ This page follows almost the exact same flow as Search By Competition, so the ma
 This page can be found [here]().
 
 ### Main Results Search
-With new experience from creating Search By Competition and Search By Climber, we set out to create the Main Results Search page. This 
+With new experience from creating Search By Competition and Search By Climber, we set out to create the Main Results Search page. The Main Results Search page is designed to give as much search capability to users as possible for them to see competition results. We set up 7 search fields: Competition Name, Competition Country, Start Date, End Date, Climber First Name, Climber Last Name, and Climber Nationality. We set up 11 table return fields: Competition Name, Competition Country, Dates (Start and End), Climber Name (First and Last), Climber Nationality, Start Number, Rank, Qualifiers Results, Semifinals Results, and Finals Results. 
+
+This proved to be 
 
 
 
