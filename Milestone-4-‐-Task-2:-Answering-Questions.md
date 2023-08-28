@@ -35,5 +35,22 @@ ORDER BY climber_last, climber_nation, `wins` DESC;
 ```
 What competitions have the most successful tops? How does the difficulty of the competition affect the success of highly-ranked climbers?
 ```
+WITH best_climbers AS (
+    SELECT c.climber_id, AVG(e.climber_rank) AS avg_rank
+    FROM comp_entry e
+    JOIN climber c ON e.climber_id = c.climber_id
+    GROUP BY c.climber_id
+    HAVING avg_rank <= 0.4*(SELECT AVG(climber_rank) FROM comp_entry) # arbitrary threshold
+)
 
+SELECT e.comp_id, c.comp_name, SUM(r.tops) AS total_tops,SUM(r.top_attempts) AS total_top_attempts, SUM(r.tops) / SUM(r.top_attempts) AS total_top_success_rate,
+SUM(CASE WHEN bc.avg_rank IS NOT NULL THEN r.tops ELSE 0 END) AS elite_tops,
+SUM(CASE WHEN bc.avg_rank IS NOT NULL THEN r.top_attempts ELSE 0 END) AS elite_top_attempts,
+SUM(CASE WHEN bc.avg_rank IS NOT NULL THEN r.tops ELSE 0 END) / SUM(CASE WHEN bc.avg_rank IS NOT NULL THEN r.top_attempts ELSE 0 END) AS elite_top_success_rate
+FROM results r
+JOIN comp_entry e ON r.entry_id = e.entry_id
+JOIN competition c ON e.comp_id = c.comp_id
+LEFT JOIN best_climbers bc ON e.climber_id = bc.climber_id
+GROUP BY e.comp_id
+ORDER BY total_top_success_rate DESC;
 ```
