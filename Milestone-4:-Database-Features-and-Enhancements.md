@@ -7,12 +7,13 @@ This was a multi-step process, and the components of this page are outlined as f
 
 * Database Migration from Localhost to AWS
 * Apache Web Server Creation in AWS
-* Apache-MySQL Connection
-* PHP-MySQL Connection
+    * Apache-MySQL Connection
+    * PHP-MySQL Connection
 * PHP Front-end Development
-    * Main Results Search
     * Search By Competition
     * Search By Climber
+    * Main Results Search
+    * Webpage Header
 * Main Troubleshooting
 * Reflections
 
@@ -35,16 +36,24 @@ Our next step was creating a web server in AWS. Following ClassLab 7-1, we creat
 One thing that was super helpful was creating an Elastic IP address for our instance. Generally, EC2 instances have variable IP addresses assigned by AWS each time they are restarted. This can lead to issues with connecting to them via SSH and especially when writing PHP files that rely on the database IP. AWS has the option to create an Elastic IP address for an instance that doesn't change when it is restarted, which helps circumvent these issues. We created one for our instance using (this tutorial)[https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-allocating
 ], giving us the consistent Elastic IP Address: `34.207.1.29`.
 
-## Apache-MySQL Connection
+### Apache-MySQL Connection
 The next step was connecting our server to the database to ensure we could access it from our EC2 instance. This was initially not working, but we did a few things to solve our issue and prove connection. First, we linked our AWS RDS database to our EC2 instance within AWS. Then, when we tried to connect it said `Permission Denied`. After reading (this StackOverflow post)[https://stackoverflow.com/questions/41178774/connect-database-error-type-2002-permission-denied], we learned that the Apache server's default settings prevent it from connecting to databases, so we adjusted these and were finally able to connect. We used (this tutorial)[https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ConnectToInstance.html] to connect to the database.
 
-* PHP-MySQL Connection
-After proving database connection with Apache, we wanted to test querying the database using PHP. For this, we tried to implement ClassLab 7-2, although we were fairly unfamiliar with the syntax and were unsuccessful in getting results. 
+### PHP-MySQL Connection
+After proving database connection with Apache, we wanted to test querying the database using PHP. For this, we tried to implement ClassLab 7-2, although we were fairly unfamiliar with the syntax and were unsuccessful in getting results. To allow the PHP to access it through HTTP traffic, we added an inbound rule to the database security group for HTTP (Port 80). We were able to connect to the database using (this tutorial)[https://www.geeksforgeeks.org/connect-php-to-mysql/] and then we were eventually able to generate some results using (this tutorial)[https://www.w3schools.com/php/func_mysqli_query.asp]. 
 
+## PHP Front-end Development
+BEN
 
+### Search By Competition
+Using the tutorial's basic framework, we created the "Search By Competition" page first. We wanted users to be able to see competition info just by searching for part of or full competition's name. We chose to display the amount of competitions (33), the full Competition Name, City, Country, Start Date, End Date, # of Entrants, and Successful Top Rate. While the first 5 columns were already stored in the database, the last two were calculated. # of Entrants was calculated by aggregating the number of times each competition showed up in the `comp_entry` table, and Successful Top Rate was calculated by dividing the total # of tops by the total # of top attempts for each competition.
 
+The main tasks in creating this page were: determining how to link to other pages with buttons, determining how to transmit information using GET and POST, remapping the entry fields and table to our desired elements, designing the query, incorporating prepared statements, and researching different search mechanisms for fuzzy querying. 
 
-SQL Queries through php: https://www.w3schools.com/php/func_mysqli_query.asp
-https://www.geeksforgeeks.org/connect-php-to-mysql/
+This page can be found here.
+
+### Search By Climber
+### Main Results Search
+
 
 Exploration of fuzzy queries: Levenshtein, Natural Language Processing,https://code-boxx.com/mysql-search-exact-like-fuzzy/#google_vignette
