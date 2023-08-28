@@ -17,5 +17,17 @@ What is the correlation between start number and success in the competition?
 ```
 
 ```
+
 Who are the winningest climbers in terms of finals appearances and ranks?
-What competitions have the most successful tops? How does the difficulty of the competition affect the success of highly-ranked climbers?
+```
+
+```
+What competitions have the most successful tops?
+```
+
+```
+
+How does the difficulty of the competition affect the success of highly-ranked climbers?
+```
+
+```
