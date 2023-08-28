@@ -64,3 +64,8 @@ This page can be found [here]().
 
 ### Main Results Search
 With new experience from creating Search By Competition and Search By Climber, we set out to create the Main Results Search page. This 
+
+
+
+
+query page. talkg abt general idea and discuss at length in wiki.
