@@ -31,7 +31,7 @@ LEFT JOIN (
 	WHERE climber_rank = 1 GROUP BY c2.climber_id
 ) a USING (climber_id)
 GROUP BY c.climber_id
-ORDER BY climber_last, climber_nation, `wins` DESC;
+ORDER BY `wins` DESC, avg_rank;
 ```
 What competitions have the most successful tops? How does the difficulty of the competition affect the success of highly-ranked climbers?
 ```
