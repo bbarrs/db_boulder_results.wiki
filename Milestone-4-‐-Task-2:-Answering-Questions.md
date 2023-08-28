@@ -1,5 +1,15 @@
 Is there a home-field advantage: Are climbers more successful in competitions in their home country?
 ```
+
+```
+
+What is the correlation between start number and success in the competition?
+```
+
+```
+
+Who are the winningest climbers in terms of finals appearances and ranks?
+```
 SELECT c.climber_first, c.climber_last, climber_nation, COUNT(e.climber_rank) AS `entries`, IFNULL(a.win_count, 0) AS `wins`,
 CONCAT(ROUND(IFNULL(a.win_count,0)/COUNT(e.climber_rank)*100,2),'%') AS `win_pct`, 
 ROUND(AVG(e.climber_rank),2) AS `avg_rank` 
@@ -11,16 +21,6 @@ LEFT JOIN (
 ) a USING (climber_id)
 GROUP BY c.climber_id
 ORDER BY climber_last, climber_nation, `wins` DESC;
-```
-
-What is the correlation between start number and success in the competition?
-```
-
-```
-
-Who are the winningest climbers in terms of finals appearances and ranks?
-```
-
 ```
 What competitions have the most successful tops?
 ```
