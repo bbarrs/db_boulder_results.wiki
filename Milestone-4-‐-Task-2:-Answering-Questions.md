@@ -35,12 +35,7 @@ LEFT JOIN (
 GROUP BY c.climber_id
 ORDER BY climber_last, climber_nation, `wins` DESC;
 ```
-What competitions have the most successful tops?
-```
-
-```
-
-How does the difficulty of the competition affect the success of highly-ranked climbers?
+What competitions have the most successful tops? How does the difficulty of the competition affect the success of highly-ranked climbers?
 ```
 
 ```
