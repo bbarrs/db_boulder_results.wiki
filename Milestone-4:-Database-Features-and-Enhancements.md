@@ -33,14 +33,13 @@ Our final AWS RDS used this info for connection:
 ## Apache Web Server Creation in AWS
 Our next step was creating a web server in AWS. Following ClassLab 7-1, we created an EC2 instance running RedHat Linux called `Boulder-Results Server`. We installed Apache BEN
 
-One thing that was super helpful was creating an Elastic IP address for our instance. Generally, EC2 instances have variable IP addresses assigned by AWS each time they are restarted. This can lead to issues with connecting to them via SSH and especially when writing PHP files that rely on the database IP. AWS has the option to create an Elastic IP address for an instance that doesn't change when it is restarted, which helps circumvent these issues. We created one for our instance using (this tutorial)[https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-allocating
-], giving us the consistent Elastic IP Address: `34.207.1.29`.
+One thing that was super helpful was creating an Elastic IP address for our instance. Generally, EC2 instances have variable IP addresses assigned by AWS each time they are restarted. This can lead to issues with connecting to them via SSH and especially when writing PHP files that rely on the database IP. AWS has the option to create an Elastic IP address for an instance that doesn't change when it is restarted, which helps circumvent these issues. We created one for our instance using [this tutorial](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-allocating), giving us the consistent Elastic IP Address: `34.207.1.29`.
 
 ### Apache-MySQL Connection
-The next step was connecting our server to the database to ensure we could access it from our EC2 instance. This was initially not working, but we did a few things to solve our issue and prove connection. First, we linked our AWS RDS database to our EC2 instance within AWS. Then, when we tried to connect it said `Permission Denied`. After reading (this StackOverflow post)[https://stackoverflow.com/questions/41178774/connect-database-error-type-2002-permission-denied], we learned that the Apache server's default settings prevent it from connecting to databases, so we adjusted these and were finally able to connect. We used (this tutorial)[https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ConnectToInstance.html] to connect to the database.
+The next step was connecting our server to the database to ensure we could access it from our EC2 instance. This was initially not working, but we did a few things to solve our issue and prove connection. First, we linked our AWS RDS database to our EC2 instance within AWS. Then, when we tried to connect it said `Permission Denied`. After reading [this StackOverflow post](https://stackoverflow.com/questions/41178774/connect-database-error-type-2002-permission-denied), we learned that the Apache server's default settings prevent it from connecting to databases, so we adjusted these and were finally able to connect. We used [this tutorial](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ConnectToInstance.html) to connect to the database.
 
 ### PHP-MySQL Connection
-After proving database connection with Apache, we wanted to test querying the database using PHP. For this, we tried to implement ClassLab 7-2, although we were fairly unfamiliar with the syntax and were unsuccessful in getting results. To allow the PHP to access it through HTTP traffic, we added an inbound rule to the database security group for HTTP (Port 80). We were able to connect to the database using (this tutorial)[https://www.geeksforgeeks.org/connect-php-to-mysql/] and then we were eventually able to generate some results using (this tutorial)[https://www.w3schools.com/php/func_mysqli_query.asp]. 
+After proving database connection with Apache, we wanted to test querying the database using PHP. For this, we tried to implement ClassLab 7-2, although we were fairly unfamiliar with the syntax and were unsuccessful in getting results. To allow the PHP to access it through HTTP traffic, we added an inbound rule to the database security group for HTTP (Port 80). We were able to connect to the database using [this tutorial](https://www.geeksforgeeks.org/connect-php-to-mysql/) and then we were eventually able to generate some results using [this tutorial](https://www.w3schools.com/php/func_mysqli_query.asp). 
 
 ## PHP Front-end Development
 BEN
@@ -48,12 +47,20 @@ BEN
 ### Search By Competition
 Using the tutorial's basic framework, we created the "Search By Competition" page first. We wanted users to be able to see competition info just by searching for part of or full competition's name. We chose to display the amount of competitions (33), the full Competition Name, City, Country, Start Date, End Date, # of Entrants, and Successful Top Rate. While the first 5 columns were already stored in the database, the last two were calculated. # of Entrants was calculated by aggregating the number of times each competition showed up in the `comp_entry` table, and Successful Top Rate was calculated by dividing the total # of tops by the total # of top attempts for each competition.
 
-The main tasks in creating this page were: determining how to link to other pages with buttons, determining how to transmit information using GET and POST, remapping the entry fields and table to our desired elements, designing the query, incorporating prepared statements, and researching different search mechanisms for fuzzy querying. 
+The main tasks in creating this page were: determining how to link to other pages with buttons, determining how to transmit information using GET and POST, remapping the entry fields and table columns from the demo to our desired elements, designing the query, researching different search mechanisms for fuzzy querying, and incorporating prepared statements. 
 
-This page can be found here.
+We wanted to make the search tool as accessible as possible, so we didn't want to use exact searching. We did some research into the Levenshtein algorithm and other natural language processing, but they seemed beyond the scope of this project. [This site](https://code-boxx.com/mysql-search-exact-like-fuzzy/#google_vignette) had some different options for fuzzy querying, and we ended up using the `LIKE` operator, which finds results that contain the user input in some way. By sandwiching input between percent signs (`%input%`), the LIKE operator will search for results that contain the input with any combination of characters on either side.
+
+In order to prevent SQL injection, we decided it was important to use prepared statements in our queries. Combining this with our fuzzy querying led to some issues, because we wanted to append percent signs on either side of the input. However, MySQL didn't accept preparing a statement like `%?%`, so we appended the % signs when grabbing input from POST, allowing us to format the query like `WHERE comp_name LIKE ?`.
+
+This page can be found [here]().
 
 ### Search By Climber
+After implementing the Search By Competition page, we transferred our code and knowledge toward developing the Search By Climber page. This page allows users to search for climber stats by first and last name and returns the number of climbers (1830), their Nationality, # of Competitions, # of Wins, Win Percentage, and Average Rank. # of Competitions was calculated by counting how many times the climber_id appeared in the `comp_entry` table, # of Wins was calculated by counting how many entries with their climber_id had rank 1, Win Percentage was calculated by dividing # of Wins by # of Competitions, and Average Rank was calculated by averaging the rank for each climber in the `comp_entry` table.
+
+This page follows almost the exact same flow as Search By Competition, so the main tasks in creating this page were: adding an extra search field, modifying the table titles and display fields, and changing the links for POSTs and buttons. 
+
+This page can be found [here]().
+
 ### Main Results Search
-
-
-Exploration of fuzzy queries: Levenshtein, Natural Language Processing,https://code-boxx.com/mysql-search-exact-like-fuzzy/#google_vignette
+With new experience from creating Search By Competition and Search By Climber, we set out to create the Main Results Search page. This 
