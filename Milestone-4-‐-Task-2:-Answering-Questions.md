@@ -3,8 +3,6 @@ Is there a home-field advantage: Are climbers more successful in competitions in
 SELECT c.climber_nation, CONCAT(ROUND(AVG(c.climber_nation = co.comp_country)*100,2),'%') AS home_adv_pct,
 ROUND(AVG(CASE WHEN c.climber_nation = co.comp_country THEN e.climber_rank END),2) AS `avg_home_adv_rank`,
 ROUND(AVG(e.climber_rank),2) AS `avg_comp_rank`
-#,IFNULL(a.win_count, 0) AS `wins`, CONCAT(ROUND(IFNULL(a.win_count,0)/COUNT(e.climber_rank)*100,2),'%') AS `win_pct`
-# avg rank of home.adv climbers compared to avg rank of competition
 FROM climber c
 JOIN comp_entry e ON c.climber_id = e.climber_id
 JOIN competition co ON e.comp_id = co.comp_id
