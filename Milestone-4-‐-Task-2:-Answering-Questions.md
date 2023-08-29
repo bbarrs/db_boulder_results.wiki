@@ -93,7 +93,35 @@ ORDER BY `wins` DESC, avg_rank;
 ```
 
 ### Query 4
-The final query was developed to answer the questions "What competitions have the most successful tops? How does the difficulty of the competition affect the success of highly-ranked climbers?" Since this is a two-part question, we decided to tackle part one first and figure out what competitions have the most successful tops (and conversely, what competitions could be considered harder with less successful tops). We recognized that not all competitions 
+The final query was developed to answer the questions "What competitions have the most successful tops? How does the difficulty of the competition affect the success of highly-ranked climbers?" Since this is a two-part question, we decided to tackle part one first and figure out what competitions have the most successful tops (and conversely, what competitions could be considered harder with less successful tops). We recognized that not all competitions have the same number of top attempts, so we decided to measure success with a top success rate, wherein the number of tops would be divided by the number of top attempts. We also knew that we wanted to summate all tops and top attempts for any one competition, so we had to group by competition ID. We ended up with the following query and following results:
+
+```
+SELECT c.comp_name, SUM(r.tops) AS total_tops, SUM(r.top_attempts) AS total_top_attempts, SUM(r.tops) / SUM(r.top_attempts) AS top_success_rate
+FROM results r
+JOIN comp_entry e ON r.entry_id = e.entry_id
+JOIN competition c ON e.comp_id = c.comp_id
+GROUP BY e.comp_id
+ORDER BY top_success_rate DESC;
+```
+
+<img width="472" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/b9977af1-39fd-4e70-b149-d3c0d58c76c4"> 
+
+These results looked good, so we decided to move on to the next step -- determining how the difficulty of the competition affects the success of highly-ranked climbers. We weren't immediately sure how to proceed. We wanted to use average competition rank of climbers as a metric for success again, only choosing climbers who are far above the average rank. But, we weren't sure how to introduce this notion of a "highly-ranked" climber without completely congesting our query and making it unreadable. We decided to once again consult ChatGPT, who taught us about MySQL's `WITH` clause. Essentially, the `WITH` clause helps you write readable SQL queries and break complex calculations into logical steps. This is exactly what we needed. We decided to look at MySQL's documentation for the [`WITH`](https://dev.mysql.com/doc/refman/8.0/en/with.html) clause, and realized that we could first create an entirely separate `SELECT` statement for highly-ranked climbers and test it out before even implementing it with our previous query. As such, we devised this additional query:
+
+```
+SELECT c.climber_id, AVG(e.climber_rank) AS avg_rank
+FROM comp_entry e
+JOIN climber c ON e.climber_id = c.climber_id
+GROUP BY c.climber_id
+HAVING avg_rank <= 0.4*(SELECT AVG(climber_rank) FROM comp_entry) # arbitrary threshold
+```
+
+<img width="121" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/580fb8a5-c352-4b2a-98be-ab33f9be9307"> 
+
+
+This query did exactly what we needed -- it filtered out any climbers who did not have a rank better than our set threshold, which was 0.4 times the average climber rank across all entries. Although this threshold was arbitrary, it seemed reasonable and provided reasonable results.
+
+We then decided to use a `WITH` clause to put both queries together. We also needed to then query for the tops and top attempts of these highly-ranked climbers, but quickly recognized that all climbers in this named temporary result set were considered highly-ranked, and thus we could simply check the IDs of each climber and see if they were in our CTE. This gave us our final query:
 
 ```
 WITH best_climbers AS (
