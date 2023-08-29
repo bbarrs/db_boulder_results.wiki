@@ -17,10 +17,6 @@ Following the successful integration of a front-end leaderboard/client where the
     * Query 4
 * Raw Results
 * Integration of Queries on Site
-    * Home-Field Advantage
-    * Start Number Success
-    * Winningest Climbers
-    * Competition Difficulty
 * General Search Functionality for Answering Questions
 * Reflections
 
@@ -143,3 +139,25 @@ LEFT JOIN best_climbers bc ON e.climber_id = bc.climber_id
 GROUP BY e.comp_id
 ORDER BY total_top_success_rate DESC;
 ```
+
+## Raw Results
+Here are the raw results of each query, as displayed in MySQL WorkBench.
+
+Query 1: 
+<img width="371" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/6fa78e41-567f-4fc6-9e7c-284ff0ce0ccc"> 
+
+Query 2:
+<img width="288" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/6715118e-a8a3-423a-9f7f-7e234231bcbc"> 
+
+Query 3:
+<img width="414" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/205b8c40-4061-4cab-ad4c-3428abc6a572">  
+
+Query 4: 
+<img width="777" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/a2bf30be-81fe-4413-b37c-ecc31c47817c">  
+
+## Integration of Queries on Site
+
+Home-Field Advantage
+Start Number Success
+Winningest Climbers
+Competition Difficulty
