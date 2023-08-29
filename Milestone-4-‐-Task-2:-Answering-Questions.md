@@ -17,8 +17,8 @@ Following the successful integration of a front-end leaderboard/client where the
     * [Query 4](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-2:-Answering-Questions#query-4)
 * [Raw Results](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-2:-Answering-Questions#raw-results)
 * [Integration of Queries on Site](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-2:-Answering-Questions#integration-of-queries-on-site)
-* [General Search Functionality for Answering Questions]
-* [Reflections]
+* [General Search Functionality for Answering Questions](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-2:-Answering-Questions#general-search-functionality-for-answering-questions)
+* [Reflections](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-2:-Answering-Questions#reflections)
 
 ## Development of Queries
 Each query underwent significant development and considerable time was put into each query to ensure that it satisfactorily answered the question at hand and provided interesting results that could be learned from.
