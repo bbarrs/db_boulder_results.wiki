@@ -169,3 +169,9 @@ Winningest Climbers:
 
 Competition Difficulty:    
 <img width="1410" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/071c7707-588b-4349-bdc5-c98c3a79a1e3"> 
+
+## General Search Functionality for Answering Questions
+
+
+## Reflections
+
