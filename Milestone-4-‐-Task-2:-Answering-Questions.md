@@ -75,9 +75,9 @@ ORDER BY e.start_number;
 ```
 
 ### Query 3
-DAN
 
-Who are the winningest climbers in terms of finals appearances and ranks?
+To answer the question "Who are the winningest climbers in terms of finals appearances and ranks?" we had to determine how "winningest" was measured. We decided to do few measurements including finals appearances, final appearance percentage, and average rank. Since MySQL doesn't allow compounded aggregate statements, we used a subquery to aggregate the "win count" for each climber (how many times they had rank 1). We then found "win percentage" by dividing "win count" by the number of entries the climber had. Average rank was calculated using the AVG aggregate statement for each entry.
+
 ```
 SELECT c.climber_first, c.climber_last, climber_nation, COUNT(e.climber_rank) AS `entries`, IFNULL(a.win_count, 0) AS `wins`,
 CONCAT(ROUND(IFNULL(a.win_count,0)/COUNT(e.climber_rank)*100,2),'%') AS `win_pct`, 
