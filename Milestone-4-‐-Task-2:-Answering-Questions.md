@@ -10,11 +10,12 @@ In Milestone 1, we set out to identify a set of questions that could be answered
 
 Following the successful integration of a front-end leaderboard/client where the user is able to interact with the database through searches, we devised queries for each of these questions and included the results of these queries on our site. The components of this page are outlined as follows:
 
-* Development of Queries and Raw Results
+* Development of Queries
     * Query 1
     * Query 2
     * Query 3
     * Query 4
+* Raw Results
 * Integration of Queries on Site
     * Home-Field Advantage
     * Start Number Success
@@ -24,7 +25,40 @@ Following the successful integration of a front-end leaderboard/client where the
     * DAN can you just talk about how the main search page, search by climber, and search by competition allow for user-input and additional querying and whatnot
 * Reflections
 
-## next sect
+## Development of Queries
+Each query underwent significant development and considerable time was put into each query to ensure that it satisfactorily answered the question at hand and provided interesting results that could be learned from.
+
+### Query 1
+In answering the question "Is there a home-field advantage: Are climbers more successful in competitions in their home country?", we first believed that it would be important to group by the nations that climbers are from and ensure that every country where a climber is from is included. We decided to first ensure that we could accurately determine if a climber was from the nation that a given competition was being held in. We also decided to use the `CONCAT` and `ROUND` functions to properly format the data. We developed the following query and got the following results:
+
+```
+SELECT c.climber_nation, CONCAT(ROUND(AVG(c.climber_nation = co.comp_country)*100,2),'%') AS home_pct, 
+CONCAT(ROUND(AVG(c.climber_nation <> co.comp_country)*100,2),'%') AS away_pct
+FROM climber c
+JOIN comp_entry e ON c.climber_id = e.climber_id
+JOIN competition co ON e.comp_id = co.comp_id
+GROUP BY c.climber_nation
+ORDER BY c.climber_nation;
+```
+<img width="202" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/fa5469fa-724b-4f90-9f92-0f53e4e1f7df">
+
+
+This query revealed that we were indeed intended to group by climber country, but it was not imperative to include all countries. If a certain country had no climbers who were both from that country and also participated in a competition in that country, there was no need to include them in our data, as it would not reveal any information about a possible 'home-field' advantage. We thus added the following `HAVING` clause:
+
+```
+HAVING AVG(c.climber_nation = co.comp_country) > 0
+```
+
+This clause works since the expression within the average function will evaluate to 1 if the climber's nationality is equal to the competition country, and 0 otherwise. Thus, by taking the average across every row and ensuring that it's greater than 0, there must be at least one instance of a climber being from the nation of the competition that they're competing in.
+
+We then decided to focus on finding average competition ranks as a metric for comparing competitions. The expression `ROUND(AVG(e.climber_rank),2) AS `avg_comp_rank`` was used to find the average competition rank for all climbers, but we also wanted to 
+
+
+
+
+
+***
+
 
 Is there a home-field advantage: Are climbers more successful in competitions in their home country?
 ```
