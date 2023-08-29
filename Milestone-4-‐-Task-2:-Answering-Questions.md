@@ -143,21 +143,29 @@ ORDER BY total_top_success_rate DESC;
 ## Raw Results
 Here are the raw results of each query, as displayed in MySQL WorkBench.
 
-Query 1: 
+Query 1:     
 <img width="371" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/6fa78e41-567f-4fc6-9e7c-284ff0ce0ccc"> 
 
-Query 2:
+Query 2:   
 <img width="288" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/6715118e-a8a3-423a-9f7f-7e234231bcbc"> 
 
-Query 3:
+Query 3:   
 <img width="414" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/205b8c40-4061-4cab-ad4c-3428abc6a572">  
 
-Query 4: 
+Query 4:    
 <img width="777" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/a2bf30be-81fe-4413-b37c-ecc31c47817c">  
 
 ## Integration of Queries on Site
+Now that our queries successfully answered the questions we identified in Milestone 1, we wanted to display their results on our newly-developed front-end leaderboard site. Using HTML, CSS, and PHP, we created a page for each query, giving them their own identify names. 
 
-Home-Field Advantage
-Start Number Success
-Winningest Climbers
-Competition Difficulty
+Home-Field Advantage:   
+<img width="1216" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/60b5fceb-2115-460b-99ba-aedaf960a104"> 
+
+Start Number Success:   
+<img width="1410" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/8da457e3-b0de-4621-bf83-7cf82dc1fd71"> 
+
+Winningest Climbers:     
+<img width="1410" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/df7dd886-1866-4277-9a7b-1b7cb1a6d030"> 
+
+Competition Difficulty:    
+<img width="1410" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/071c7707-588b-4349-bdc5-c98c3a79a1e3"> 
