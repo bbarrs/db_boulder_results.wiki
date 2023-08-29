@@ -65,20 +65,18 @@ HAVING AVG(c.climber_nation = co.comp_country) > 0 # There must be at least one 
 ORDER BY AVG(c.climber_nation = co.comp_country) DESC, c.climber_nation;
 ``` 
 
+### Query 2
+The second question, "What is the correlation between start number and success in the competition?", was relatively straightforward. We knew that we had to account for every start number (and thus group by start number). We also thought that average rank was a good measurement for success in the previous query and decided to employ it again. To provide some more nuance to our query, we counted the number of times the start number was used for a competition and the minimum and maximum ranks of any climber when given that start number in a competition. We ended up with the following query:
 
-
-
-
-***
-
-
-What is the correlation between start number and success in the competition?
 ```
 SELECT e.start_number, COUNT(e.climber_rank) AS entries, ROUND(AVG(e.climber_rank), 2) AS avg_rank, MIN(e.climber_rank) AS min_rank, MAX(e.climber_rank) AS max_rank
 FROM comp_entry e
 GROUP BY e.start_number
 ORDER BY e.start_number;
 ```
+
+### Query 3
+DAN
 
 Who are the winningest climbers in terms of finals appearances and ranks?
 ```
@@ -94,7 +92,10 @@ LEFT JOIN (
 GROUP BY c.climber_id
 ORDER BY `wins` DESC, avg_rank;
 ```
-What competitions have the most successful tops? How does the difficulty of the competition affect the success of highly-ranked climbers?
+
+### Query 4
+The final query was developed to answer the questions "What competitions have the most successful tops? How does the difficulty of the competition affect the success of highly-ranked climbers?"
+
 ```
 WITH best_climbers AS (
     SELECT c.climber_id, AVG(e.climber_rank) AS avg_rank
