@@ -10,15 +10,15 @@ In Milestone 1, we set out to identify a set of questions that could be answered
 
 Following the successful integration of a front-end leaderboard/client where the user is able to interact with the database through searches, we devised queries for each of these questions and included the results of these queries on our site. The components of this page are outlined as follows:
 
-* Development of Queries
-    * Query 1
-    * Query 2
-    * Query 3
-    * Query 4
-* Raw Results
-* Integration of Queries on Site
-* General Search Functionality for Answering Questions
-* Reflections
+* [Development of Queries](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-2:-Answering-Questions#development-of-queries)
+    * [Query 1](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-2%3A-Answering-Questions/_edit#query-1)
+    * [Query 2](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-2%3A-Answering-Questions/_edit#query-2)
+    * [Query 3](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-2%3A-Answering-Questions/_edit#query-3)
+    * [Query 4]
+* [Raw Results]
+* [Integration of Queries on Site]
+* [General Search Functionality for Answering Questions]
+* [Reflections]
 
 ## Development of Queries
 Each query underwent significant development and considerable time was put into each query to ensure that it satisfactorily answered the question at hand and provided interesting results that could be learned from.
