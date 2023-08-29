@@ -156,18 +156,18 @@ Query 4:
 <img width="777" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/a2bf30be-81fe-4413-b37c-ecc31c47817c">  
 
 ## Integration of Queries on Site
-Now that our queries successfully answered the questions we identified in Milestone 1, we wanted to display their results on our newly-developed front-end leaderboard site. Using HTML, CSS, and PHP, we created a page for each query, giving them their own identify names. 
+Now that our queries successfully answered the questions we identified in Milestone 1, we wanted to display their results on our newly-developed front-end leaderboard site. Using HTML, CSS, and PHP, we created a page for each query, giving them their own identify names. The PHP files for each query can be seen by clicking on their respective link.
 
-Home-Field Advantage:   
+[Home-Field Advantage](https://github.com/bbarrs/db_boulder_results/blob/main/frontend/query1.php):   
 <img width="1216" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/60b5fceb-2115-460b-99ba-aedaf960a104"> 
 
-Start Number Success:   
+[Start Number Success](https://github.com/bbarrs/db_boulder_results/blob/main/frontend/query2.php):   
 <img width="1410" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/8da457e3-b0de-4621-bf83-7cf82dc1fd71"> 
 
-Winningest Climbers:     
+[Winningest Climbers](https://github.com/bbarrs/db_boulder_results/blob/main/frontend/query3.php):     
 <img width="1410" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/df7dd886-1866-4277-9a7b-1b7cb1a6d030"> 
 
-Competition Difficulty:    
+[Competition Difficulty](https://github.com/bbarrs/db_boulder_results/blob/main/frontend/query4.php):    
 <img width="1410" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/071c7707-588b-4349-bdc5-c98c3a79a1e3"> 
 
 ## General Search Functionality for Answering Questions
