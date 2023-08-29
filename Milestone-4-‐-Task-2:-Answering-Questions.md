@@ -51,16 +51,8 @@ HAVING AVG(c.climber_nation = co.comp_country) > 0
 
 This clause works since the expression within the average function will evaluate to 1 if the climber's nationality is equal to the competition country, and 0 otherwise. Thus, by taking the average across every row and ensuring that it's greater than 0, there must be at least one instance of a climber being from the nation of the competition that they're competing in.
 
-We then decided to focus on finding average competition ranks as a metric for comparing competitions. The expression `ROUND(AVG(e.climber_rank),2) AS `avg_comp_rank`` was used to find the average competition rank for all climbers, but we also wanted to 
+We then decided to focus on finding average competition ranks as a metric for comparing competitions. The expression `ROUND(AVG(e.climber_rank),2) AS `avg_comp_rank`` was used to find the average competition rank for all climbers, but we also wanted to find the average competition rank for climbers when they are 'at home'. As such, we consulted ChatGPT for a method of doing so, and it recommended the `CASE` expression. While the example ChatGPT provided was not very useful as it was not aware of the composition of our database, we used [documentation](https://www.w3schools.com/sql/sql_case.asp) for `CASE` to understand its functionality. As such, we developed a method for finding the average rank in 'home' competitions, which can be seen in our final query:
 
-
-
-
-
-***
-
-
-Is there a home-field advantage: Are climbers more successful in competitions in their home country?
 ```
 SELECT c.climber_nation, CONCAT(ROUND(AVG(c.climber_nation = co.comp_country)*100,2),'%') AS home_adv_pct,
 ROUND(AVG(CASE WHEN c.climber_nation = co.comp_country THEN e.climber_rank END),2) AS `avg_home_adv_rank`,
@@ -71,7 +63,14 @@ JOIN competition co ON e.comp_id = co.comp_id
 GROUP BY c.climber_nation
 HAVING AVG(c.climber_nation = co.comp_country) > 0 # There must be at least one instance of a climber from nation of competition they're competing in
 ORDER BY AVG(c.climber_nation = co.comp_country) DESC, c.climber_nation;
-```
+``` 
+
+
+
+
+
+***
+
 
 What is the correlation between start number and success in the competition?
 ```
