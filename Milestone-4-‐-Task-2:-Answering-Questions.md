@@ -1,3 +1,31 @@
+# Answering Questions
+
+## Overview
+In Milestone 1, we set out to identify a set of questions that could be answered with our bouldering data set:
+
+1. Is there a home-field advantage: Are climbers more successful in competitions in their home country?
+2. What is the correlation between start number and success in the competition?
+3. Who are the winningest climbers in terms of finals appearances and ranks?
+4. What competitions have the most successful tops? How does the difficulty of the competition affect the success of highly-ranked climbers?
+
+Following the successful integration of a front-end leaderboard/client where the user is able to interact with the database through searches, we devised queries for each of these questions and included the results of these queries on our site. The components of this page are outlined as follows:
+
+* Development of Queries and Raw Results
+    * Query 1
+    * Query 2
+    * Query 3
+    * Query 4
+* Integration of Queries on Site
+    * Home-Field Advantage
+    * Start Number Success
+    * Winningest Climbers
+    * Competition Difficulty
+* General Search Functionality for Answering Questions
+    * DAN can you just talk about how the main search page, search by climber, and search by competition allow for user-input and additional querying and whatnot
+* Reflections
+
+## next sect
+
 Is there a home-field advantage: Are climbers more successful in competitions in their home country?
 ```
 SELECT c.climber_nation, CONCAT(ROUND(AVG(c.climber_nation = co.comp_country)*100,2),'%') AS home_adv_pct,
