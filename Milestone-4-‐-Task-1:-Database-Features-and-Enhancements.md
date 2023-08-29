@@ -5,18 +5,18 @@ We enhanced our database by developing a front-end PHP server on AWS to act as a
 
 This was a multi-step process, and the components of this page are outlined as follows:
 
-* [Database Migration from Localhost to AWS]
-* [Apache Web Server Creation in AWS]
-    * [Apache-MySQL Connection]
-    * [PHP-MySQL Connection]
-* [PHP Front-end Development]
-    * [Search By Competition]
-    * [Search By Climber]
-    * [Main Results Search]
-    * [Webpage Header]
-    * [Query Pages]
-* [Main Troubleshooting]
-* [Reflections]
+* [Database Migration from Localhost to AWS](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#database-migration-from-localhost-to-aws)
+* [Apache Web Server Creation in AWS](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#apache-web-server-creation-in-aws)
+    * [Apache-MySQL Connection](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#apache-mysql-connection)
+    * [PHP-MySQL Connection](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#php-mysql-connection)
+* [PHP Front-end Development](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#php-front-end-development)
+    * [Search By Competition](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#search-by-competition)
+    * [Search By Climber](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#search-by-climber)
+    * [Main Results Search](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#main-results-search)
+    * [Webpage Header](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#webpage-header)
+    * [Query Pages](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#query-pages)
+* [Other Troubleshooting](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#other-troubleshooting)
+* [Reflections](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#reflections)
 
 
 ## Database Migration from Localhost to AWS
