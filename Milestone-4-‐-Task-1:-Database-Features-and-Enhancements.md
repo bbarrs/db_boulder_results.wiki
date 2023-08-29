@@ -5,18 +5,18 @@ We enhanced our database by developing a front-end PHP server on AWS to act as a
 
 This was a multi-step process, and the components of this page are outlined as follows:
 
-* Database Migration from Localhost to AWS
-* Apache Web Server Creation in AWS
-    * Apache-MySQL Connection
-    * PHP-MySQL Connection
-* PHP Front-end Development
-    * Search By Competition
-    * Search By Climber
-    * Main Results Search
-    * Webpage Header
-    * Query Pages
-* Main Troubleshooting
-* Reflections
+* [Database Migration from Localhost to AWS]
+* [Apache Web Server Creation in AWS]
+    * [Apache-MySQL Connection]
+    * [PHP-MySQL Connection]
+* [PHP Front-end Development]
+    * [Search By Competition]
+    * [Search By Climber]
+    * [Main Results Search]
+    * [Webpage Header]
+    * [Query Pages]
+* [Main Troubleshooting]
+* [Reflections]
 
 
 ## Database Migration from Localhost to AWS
