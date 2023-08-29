@@ -56,14 +56,14 @@ We wanted to make the search tool as accessible as possible, so we didn't want t
 
 In order to prevent SQL injection, we decided it was important to use prepared statements in our queries. Combining this with our fuzzy querying led to some issues, because we wanted to append percent signs on either side of the input. However, MySQL didn't accept preparing a statement like `%?%`, so we appended the % signs when grabbing input from POST, allowing us to format the query like `WHERE comp_name LIKE ?`.
 
-This page can be found [here]().
+This page can be found [here](https://github.com/bbarrs/db_boulder_results/blob/main/frontend/search_by_comp.php).
 
 ### Search By Climber
 After implementing the Search By Competition page, we transferred our code and knowledge toward developing the Search By Climber page. This page allows users to search for climber stats by first and last name and returns the number of climbers (1830), their Nationality, # of Competitions, # of Wins, Win Percentage, and Average Rank. # of Competitions was calculated by counting how many times the climber_id appeared in the `comp_entry` table, # of Wins was calculated by counting how many entries with their climber_id had rank 1, Win Percentage was calculated by dividing # of Wins by # of Competitions, and Average Rank was calculated by averaging the rank for each climber in the `comp_entry` table.
 
 This page follows almost the exact same flow as Search By Competition, so the main tasks in creating this page were: adding an extra search field, modifying the table titles and display fields, and changing the links for POSTs and buttons. 
 
-This page can be found [here]().
+This page can be found [here](https://github.com/bbarrs/db_boulder_results/blob/main/frontend/search_by_climber.php).
 
 ### Main Results Search
 With new experience from creating Search By Competition and Search By Climber, we set out to create the Main Results Search page. The Main Results Search page is designed to give as much search capability to users as possible for them to see competition results. We set up 7 search fields: Competition Name, Competition Country, Start Date, End Date, Climber First Name, Climber Last Name, and Climber Nationality, and then we set up 11 table return fields: Competition Name, Competition Country, Dates (Start and End), Climber Name (First and Last), Climber Nationality, Start Number, Rank, Qualifiers Results, Semifinals Results, and Finals Results. The site allows you to fill all fields, some fields, or no fields, handling this variance using a compound search procedure. All results are displayed as `a/b T c/d Z` standing for _a_ Successful Tops, _b_ Top Attempts, _c_ Successful Zones, and _d_ Zone Attempts. 
@@ -72,7 +72,7 @@ The main tasks in creating this page were: modifying the search fields, modifyin
 
 Compound searching proved to be fairly difficult to implement, and adding this feature with prepared statements made it even harder. Researching compound searching on ChatGPT, I was able to construct a system that allowed for a variable amount of search fields. In order to achieve the desired results, each grab from POST added the POST value to an array called `$bindParams[]` and added a SQL clause to an array called `$conditions[]`. `$bindParams[]` held the actual data, and `$conditions[]` held strings to make the SQL query work as a prepared statement, such as `"co.comp_name LIKE ?"`. Finally, an 's' was appended to a string called `$types` to be used for `$stmt->bind_param`. The base `$query` is then concatenated with each of the statements in `$conditions[]` using `implode()` to make sure the `AND`s lined up. Then the statement as prepared using, and parameters were bound using `$stmt->bind_param($types, ...$bindParams);`, which expanded the array to reach all the prepared values. With this, the rest of the search & result process operated similarly to the other search pages.
 
-This page can be found [here]().
+This page can be found [here](https://github.com/bbarrs/db_boulder_results/blob/main/frontend/search_for_results.php).
 
 ### Webpage Header
 We used a header php file to create a consistent header throughout the site. This header was very similar to the header used in the front-end tutorial we used (see above), but we modified it to meet our desired pages/links. We made the home page `search_for_results.php` and designed a drop-down menu that lists **Main Results Search** (homepage), **Search by Competition** (`search_by_comp.php`), **Search by Climber** (`search_by_climber.php`), and **Queries**, which led to a side-drop-down, containing **Home-Field Advantage** (`query1.php`), **Start Number Success** (`query2.php`), **Winningest Climbers** (`query3.php`), and **Competition Difficulty** (`query4.php`)
