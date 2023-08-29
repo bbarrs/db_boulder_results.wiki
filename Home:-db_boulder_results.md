@@ -4,7 +4,7 @@ This wiki is designed to document our progress with the db_boulder_results repo,
 
 The wiki contains the following pages:
 * **Milestone 1: Dataset Research**
-* **Milestone 2: Decomposition*
+* **Milestone 2: Decomposition**
 * **Milestone 3: Database Implementation**
 * **Milestone 4 - Task 1: Database Features and Enhancements**
 * **Milestone 4 - Task 2: Answering Questions**
