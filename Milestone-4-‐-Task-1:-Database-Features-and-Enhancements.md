@@ -17,7 +17,7 @@ This was a multi-step process, and the components of this page are outlined as f
     * [Query Pages](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#query-pages)
 * [Other Troubleshooting](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#other-troubleshooting)
 * [Reflections](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#reflections)
-* [Video Demo]()
+* [Video Demo](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#video-demo)
 
 
 ## Database Migration from Localhost to AWS
