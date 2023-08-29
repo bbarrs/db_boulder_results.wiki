@@ -45,7 +45,7 @@ After proving our database connection with Apache, we wanted to test querying th
 ## PHP Front-end Development
 Following our successful PHP-MySQL connection, it was time to begin the development of our front-end leaderboard. First, we decided to configure VS Code for remote development using SSH so we did not have to use a command-line editor. We installed an extension from Microsoft called "Remote - SSH" (Extension ID: ms-vscode-remote.remote-ssh) that allowed us to open any folder on a remote machine using SSH. We opened our SSH configuration file and entered the appropriate hostname (34.207.1.29), user (ec2-user), and identity file (~/Downloads/"boulder key pair.pem"). We briefly encountered an error that stated we did not have appropriate permissions to access /var/www/html on the remote server. However, this [StackOverflow post](https://stackoverflow.com/questions/66496890/vs-code-nopermissions-filesystemerror-error-eacces-permission-denied) explained that we simply had to transfer ownership of this file to our user. Now, we were able to access the necessary folders on VS Code.
 
-We then decided to familiarize ourself with the functionality and 
+We then decided to familiarize ourself with the functionality and BEN
 
 ### Search By Competition
 Using the tutorial's basic framework, we created the "Search By Competition" page first. We wanted users to be able to see competition info just by searching for part of or full competition's name. We chose to display the amount of competitions (33), the full Competition Name, City, Country, Start Date, End Date, # of Entrants, and Successful Top Rate. While the first 5 columns were already stored in the database, the last two were calculated. # of Entrants was calculated by aggregating the number of times each competition showed up in the `comp_entry` table, and Successful Top Rate was calculated by dividing the total # of tops by the total # of top attempts for each competition.
@@ -66,11 +66,24 @@ This page follows almost the exact same flow as Search By Competition, so the ma
 This page can be found [here]().
 
 ### Main Results Search
-With new experience from creating Search By Competition and Search By Climber, we set out to create the Main Results Search page. The Main Results Search page is designed to give as much search capability to users as possible for them to see competition results. We set up 7 search fields: Competition Name, Competition Country, Start Date, End Date, Climber First Name, Climber Last Name, and Climber Nationality. We set up 11 table return fields: Competition Name, Competition Country, Dates (Start and End), Climber Name (First and Last), Climber Nationality, Start Number, Rank, Qualifiers Results, Semifinals Results, and Finals Results. 
+With new experience from creating Search By Competition and Search By Climber, we set out to create the Main Results Search page. The Main Results Search page is designed to give as much search capability to users as possible for them to see competition results. We set up 7 search fields: Competition Name, Competition Country, Start Date, End Date, Climber First Name, Climber Last Name, and Climber Nationality, and then we set up 11 table return fields: Competition Name, Competition Country, Dates (Start and End), Climber Name (First and Last), Climber Nationality, Start Number, Rank, Qualifiers Results, Semifinals Results, and Finals Results. The site allows you to fill all fields, some fields, or no fields, handling this variance using a compound search procedure. All results are displayed as `a/b T c/d Z` standing for _a_ Successful Tops, _b_ Top Attempts, _c_ Successful Zones, and _d_ Zone Attempts. 
 
-This proved to be 
+The main tasks in creating this page were: modifying the search fields, modifying the table titles and display fields, changing the links for POSTs and buttons, designing a flexible compound query, enabling the compound search, and incorporating prepared statements.
+
+Compound searching proved to be fairly difficult to implement, and adding this feature with prepared statements made it even harder. Researching compound searching on ChatGPT, I was able to construct a system that allowed for a variable amount of search fields. In order to achieve the desired results, each grab from POST added the POST value to an array called `$bindParams[]` and added a SQL clause to an array called `$conditions[]`. `$bindParams[]` held the actual data, and `$conditions[]` held strings to make the SQL query work as a prepared statement, such as `"co.comp_name LIKE ?"`. Finally, an 's' was appended to a string called `$types` to be used for `$stmt->bind_param`. The base `$query` is then concatenated with each of the statements in `$conditions[]` using `implode()` to make sure the `AND`s lined up. Then the statement as prepared using, and parameters were bound using `$stmt->bind_param($types, ...$bindParams);`, which expanded the array to reach all the prepared values. With this, the rest of the search & result process operated similarly to the other search pages.
+
+This page can be found [here]().
+
+### Webpage Header
+We used a header php file to create a consistent header throughout the site. This header was very similar to the header used in the front-end tutorial we used (see above), but we modified it to meet our desired pages/links. We made the home page `search_for_results.php` and designed a drop-down menu that lists **Main Results Search** (homepage), **Search by Competition** (`search_by_comp.php`), **Search by Climber** (`search_by_climber.php`), and **Queries**, which led to a side-drop-down, containing **Home-Field Advantage** (`query1.php`), **Start Number Success** (`query2.php`), **Winningest Climbers** (`query3.php`), and **Competition Difficulty** (`query4.php`)
 
 
+### QUERY PAGE: BEN query page. talkg abt general idea and discuss at length in wiki.
+
+## Other Troubleshooting
+* The main issue that we continually faced was our EC2 instance crashing. At seemingly random times the instance would stop working, the website wouln't load, and the ssh would terminate. We determined this occurred when both of were connected at once, which could lead to CPU overload. We also realized we hadn't closed our mysqli connections in any of our php pages, so we implemented that at the end. Since we didn't have much time after that, we weren't able to test whether this solved our problem.
+* 
+
+* Reflections
 
 
-query page. talkg abt general idea and discuss at length in wiki.
