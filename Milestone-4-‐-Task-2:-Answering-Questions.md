@@ -93,7 +93,7 @@ ORDER BY `wins` DESC, avg_rank;
 ```
 
 ### Query 4
-The final query was developed to answer the questions "What competitions have the most successful tops? How does the difficulty of the competition affect the success of highly-ranked climbers?"
+The final query was developed to answer the questions "What competitions have the most successful tops? How does the difficulty of the competition affect the success of highly-ranked climbers?" Since this is a two-part question, we decided to tackle part one first and figure out what competitions have the most successful tops (and conversely, what competitions could be considered harder with less successful tops). We recognized that not all competitions 
 
 ```
 WITH best_climbers AS (
