@@ -171,7 +171,7 @@ Competition Difficulty:
 <img width="1410" alt="image" src="https://github.com/bbarrs/db_boulder_results/assets/64297233/071c7707-588b-4349-bdc5-c98c3a79a1e3"> 
 
 ## General Search Functionality for Answering Questions
-
+Beyond these four queries, we developed three search pages -- Search by Competition, Search by Climber, and a main Search for Results page -- that are extensively documented [here](https://github.com/bbarrs/db_boulder_results/wiki/Milestone-4-%E2%80%90-Task-1:-Database-Features-and-Enhancements#php-front-end-development). These search pages were excellent in answering questions, as the user is able to search using their own keywords. Although there are only three queries across these three pages, the usage of search fields is akin to a `WHERE` clause, in which the user designates some sort of constraint on at least one attribute (for example, the competition name must contain "youth" in it). As such, these pages are also used for answering questions, even if they weren't one of the 4 that we initially posed.
 
 ## Reflections
-
+Beyond the process of database structure and design as well as the development of a front-end, it was particularly rewarding to actually use our database to draw conclusions about bouldering. We both have a shared interest in the sport and find IFSC sport climbing as a whole to be entertaining yet at times ambiguous with respect to its operation. Previous to this project, we had not known if there truly was an advantage in competing earlier than other climbers or if home advantage was more than a phenomenon in traditional sports. By not only decomposing the data in such a way so that these questions could be answered but also actually unearthing the answers to these questions with complex queries, we both feel as if a new avenue of learning has been opened to us. 
