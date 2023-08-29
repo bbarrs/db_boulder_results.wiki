@@ -24,7 +24,7 @@ Our first enhancement was migrating our database from a local computer to Amazon
 [this tutorial](https://aws.amazon.com/tutorials/move-to-managed/migrate-my-sql-to-amazon-rds/), but it turned out that the AWS Academy Learner Lab does not give access to the DMS service.
 
 We ultimately figured out how to export a database to a `mysqldump` using [this Youtube tutorial](https://www.youtube.com/watch?v=fX4-YiXxTn0). We ran into an issue regarding a version error the mysqldump function, but this was solved using [this StackOverflow post](https://stackoverflow.com/questions/15644697/mysqlworkbench-giving-version-error-on-exporting-database
-). We then figured out how to bring this dumpfile into AWS RDS using [this Youtube tutorial](https://www.youtube.com/watch?v=7st8lYP_mJs). We ran into an issue connecting to the AWS database, but we learned it was a result of not updating our security group to allow access, as explained on (this StackOverflow post)[https://stackoverflow.com/questions/65210574/mysql-workbench-wont-connect-to-aws-rds-db-error-unable-to-connect-to-local].
+). We then figured out how to bring this dumpfile into AWS RDS using [this Youtube tutorial](https://www.youtube.com/watch?v=7st8lYP_mJs). We ran into an issue connecting to the AWS database, but we learned it was a result of not updating our security group to allow access, as explained on [this StackOverflow post](https://stackoverflow.com/questions/65210574/mysql-workbench-wont-connect-to-aws-rds-db-error-unable-to-connect-to-local).
 
 Our final AWS RDS used this info for connection:
 * Hostname (endpoint): boulder-results.cwytbia1ujp1.us-east-1.rds.amazonaws.com
