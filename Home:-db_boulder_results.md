@@ -10,3 +10,7 @@ The wiki contains the following pages:
 * **Milestone 4 - Task 2: Answering Questions**
 
 The page titles are self-explanatory, and Milestone 4 was split into 2 parts due to the length of each page.
+
+Thanks to Brett Kurzawa for providing the [kaggle dataset](https://www.kaggle.com/datasets/brkurzawa/ifsc-sport-climbing-competition-results).
+
+**Authors: Ben Barris, Daniel Lampert**
