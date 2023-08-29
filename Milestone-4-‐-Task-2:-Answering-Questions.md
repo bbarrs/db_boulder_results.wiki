@@ -22,7 +22,6 @@ Following the successful integration of a front-end leaderboard/client where the
     * Winningest Climbers
     * Competition Difficulty
 * General Search Functionality for Answering Questions
-    * DAN can you just talk about how the main search page, search by climber, and search by competition allow for user-input and additional querying and whatnot
 * Reflections
 
 ## Development of Queries
