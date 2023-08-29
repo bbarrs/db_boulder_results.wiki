@@ -1,4 +1,4 @@
-# Task 1: Database Features and Enhancements
+# Database Features and Enhancements
 
 ## Overview
 We enhanced our database by developing a front-end PHP server on AWS to act as a leaderboard for bouldering fans and competitors. This made sense as an enhancement because of the statistical component of competition results, the desire to interact with the database in a user-friendly way, and both of our desires to gain some experience with front-end development. Neither of us had any experience with PHP or HTML, so a large part of this process was learning code structure and finding solutions to the issues that came up. 
