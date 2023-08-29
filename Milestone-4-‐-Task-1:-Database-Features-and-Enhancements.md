@@ -82,8 +82,7 @@ We used a header php file to create a consistent header throughout the site. Thi
 
 ## Other Troubleshooting
 * The main issue that we continually faced was our EC2 instance crashing. At seemingly random times the instance would stop working, the website wouln't load, and the ssh would terminate. We determined this occurred when both of were connected at once, which could lead to CPU overload. We also realized we hadn't closed our mysqli connections in any of our php pages, so we implemented that at the end. Since we didn't have much time after that, we weren't able to test whether this solved our problem.
-* 
-
-* Reflections
 
 
+## Reflections
+We ended up very satisfied with the work we put into this project. We spent more time than we had initially expected to complete the front-end, but this led to a better end result and lots of learning. Since neither of us had ever used AWS (mostly), HTML, CSS, or PHP before, it took quite a while to get our code in working condition, but now we feel at least slightly more capable with these languages. Formatting was something neither of us had really considered in the past since we've mostly worked on back-end development, so the need to make design choices was also a fun new challenge. Additionally, we got more experience making very complex queries, which was difficult but exciting once we saw viable results. If we were to continue this project, we might analyze our query results further to determine actual correlations using data analytics (which neither of us have experience with). Overall, this was a fun and useful project to work on, and we're glad we found a data set that matched our shared interest in bouldering.
