@@ -43,7 +43,7 @@ WITH best_climbers AS (
     HAVING avg_rank <= 0.4*(SELECT AVG(climber_rank) FROM comp_entry) # arbitrary threshold
 )
 
-SELECT e.comp_id, c.comp_name, SUM(r.tops) AS total_tops,SUM(r.top_attempts) AS total_top_attempts, SUM(r.tops) / SUM(r.top_attempts) AS total_top_success_rate,
+SELECT c.comp_name, SUM(r.tops) AS total_tops,SUM(r.top_attempts) AS total_top_attempts, SUM(r.tops) / SUM(r.top_attempts) AS total_top_success_rate,
 SUM(CASE WHEN bc.avg_rank IS NOT NULL THEN r.tops ELSE 0 END) AS elite_tops,
 SUM(CASE WHEN bc.avg_rank IS NOT NULL THEN r.top_attempts ELSE 0 END) AS elite_top_attempts,
 SUM(CASE WHEN bc.avg_rank IS NOT NULL THEN r.tops ELSE 0 END) / SUM(CASE WHEN bc.avg_rank IS NOT NULL THEN r.top_attempts ELSE 0 END) AS elite_top_success_rate
